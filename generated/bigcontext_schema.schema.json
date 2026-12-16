@@ -11873,6 +11873,13 @@
                         "null"
                     ]
                 },
+                "setting": {
+                    "description": "A setting of a system's connection, named as bigcontext_connection_types.yaml names it (account, host, warehouse, bucket): the system is the subject, and its connection_type says which settings it takes. Never a secret. Added in 1.6.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "share": {
                     "anyOf": [
                         {
@@ -11903,7 +11910,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": "The attribute from the fixed vocabulary (give this or attribute)."
+                    "description": "The attribute from the fixed vocabulary (give this, attribute or setting)."
                 },
                 "stated_by": {
                     "items": {
@@ -24442,7 +24449,12 @@
                 "idempotent",
                 "digest",
                 "language",
-                "credential_ref"
+                "credential_ref",
+                "system_role",
+                "connection_type",
+                "auth_method",
+                "credential_env",
+                "secret_store"
             ],
             "title": "StandardAttributeEnum",
             "type": "string"
@@ -28947,6 +28959,6 @@
     ],
     "title": "bigcontext_schema",
     "type": "object",
-    "version": "1.5.0"
+    "version": "1.6.0"
 }
 

@@ -1,0 +1,4 @@
+conforms: false
+breaks: D2
+reference_checker_says:
+- 't.data_platform gives the setting ''http_path'', which snowflake does not take. Its settings: account, warehouse, role, database, schema.'

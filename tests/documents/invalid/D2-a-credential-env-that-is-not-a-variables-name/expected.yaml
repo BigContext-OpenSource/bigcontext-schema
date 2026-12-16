@@ -1,0 +1,4 @@
+conforms: false
+breaks: D2
+reference_checker_says:
+- 'Statement s.B.16 (HasProperty) gives credential_env ''sf reader'', which is not the name of an environment variable: capitals, digits and _, not starting with a digit (DATA_PLATFORM_READER). It names the variable, never the secret.'

@@ -33,7 +33,18 @@ A document conforms to a version of BigContext Schema, the one its `schema_versi
   or `calendar` gives `last` or `previous`; a HasProperty with `week_pattern` gives 4-4-5, 4-5-4 or 5-4-4, with
   `day_start` an HH:MM time, with `week_start` a day of the week in English; an ImplementedBy with `filters` names a
   table or view as its object, when the document declares it. From 1.4: a HasProperty with `nullable` or `idempotent`
-  gives true or false.
+  gives true or false. From 1.6 (`bigcontext_connection_types.yaml`, the catalog): a HasProperty gives `setting` or
+  else `standard_attribute` or `attribute`, never `setting` beside either; a `system_role`, `connection_type`,
+  `auth_method` or `secret_store` is one the catalog lists; a `setting` is one the catalog's `settings` lists and none
+  of its secret fields; nothing in the document (a value, a quote, a label) matches one of the catalog's
+  `secret_patterns`. Of the statements about one element that stand whatever the day (`graph.md`, "Which statements
+  become facts", its dates aside, and none superseded by one that stands): the element, when the document declares it,
+  is of a type the catalog `applies_to`; it gives at most one `connection_type` with no period, and, when the document
+  declares it, a setting only with a connection type; at most one `secret_store`; its `auth_method` is one its
+  connection type allows; each setting is one its connection type, one of the type's auth methods or a secret store
+  takes (any setting, for a type that lists none), with a value the type's `values` allow; each `credential_ref`
+  matches the `ref_pattern` of its `secret_store`; and each `credential_env` matches the catalog's
+  `environment_variable.name_pattern`.
 - **D3** Every id of a thing, concept, statement, procedure and step is used once in the document.
 - **D4** Every reference names something the document declares, an id listed in `external` (declared by another
   section of the same source), or `prefix:id` with a prefix declared in `linked_sources`. A reference in
@@ -227,7 +238,12 @@ calls the link) and a test: `by`, the roles or facts of which one is enough, a r
 statement type (`HasGrain.members`); `to`, the kinds of what the thing names; `from`, the kinds of what names the
 thing (`any` for every kind); `any`, several tests of which one is enough; `of`, the element or statement types the
 item is asked of. An item with `worth: true` is a link worth having, which a check lists and does not note. Added in
-1.5. The registry is the repository's own: this specification names no kind.
+1.5. From 1.6, an item of `complete_with` may be a mapping that gives its `words` and `of`, the element types it is
+asked of; and a kind may give `settings_from: connection_types`: a thing of it of a type the catalog `applies_to` is
+complete only with each setting its connection type, its auth method and its secret store need (`required`,
+`settings`, one whole alternative of `one_of`), and, when its auth method's secret has fields, with `secret_store` and
+`credential_ref` or with `credential_env`; `settings` in the kind's `mandatory` marks all of these mandatory. The registry is the
+repository's own: this specification names no kind.
 
 A repository conforms when:
 
@@ -273,7 +289,8 @@ Two statements have the same key when neither gives a condition (`when`, `when_a
 `valid_while`, `even_if`), neither is negated, somebody's view (`held_by`), uncertain or said to hold no longer
 (`currently: false`), and they are both: a `ComputedAs` with the same `subject` and `base`; a `Definition` or a
 `HasGrain` with the same `subject`; an `ImplementedBy` with the same `subject` and `object`; a `HasProperty` with the
-same `subject` and attribute; a `JoinsTo` with the same `subject`, `object` and `role`; a `HasStatus` with the same
+same `subject` and attribute, standard attribute or setting, and the same value when the standard attribute is one
+the schema marks as taking several values (`several_values`: `system_role`); a `JoinsTo` with the same `subject`, `object` and `role`; a `HasStatus` with the same
 `subject` and `status`; an `IdentifiedBy` with the same `subject`, unless one gives `primary: false`; or a
 `ResponsibleFor` with `responsibility: owns` and the same `object`. A statement of no such form has no key and stands
 beside the others.

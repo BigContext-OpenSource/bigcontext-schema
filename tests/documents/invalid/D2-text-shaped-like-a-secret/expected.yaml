@@ -1,0 +1,4 @@
+conforms: false
+breaks: D2
+reference_checker_says:
+- 'Thing t.looker holds what looks like a Slack token: a context file never holds a secret, in a value or in a quote. Leave it out, and give where it is kept: secret_store and credential_ref, or credential_env.'

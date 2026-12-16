@@ -4,7 +4,7 @@
 responsibilities. People, software and AI agents all read it the same way, and every statement points back to the
 exact words it came from.**
 
-Status: version 1.5.0; version 1.5 adds five graph facts that link tables, columns, metrics and dimensions to entities, and the links a repository's registry asks of each kind (see `CHANGELOG.md`). Licence: Apache 2.0, free for anyone
+Status: version 1.6.0; version 1.6 adds a system's connection: whether it holds data or context, how it is reached, its settings, how it is signed in to and where its secret is kept, from a catalog of connection types (see `CHANGELOG.md`). Licence: Apache 2.0, free for anyone
 to use and build on.
 
 ---
@@ -169,6 +169,7 @@ converters to dbt, OSI and ODRL.
 | `CHANGELOG.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | What changed in each version; who decides changes and how; how to contribute; how everyone taking part behaves |
 | `bigcontext_facts.yaml` | The vocabulary of the graph's facts (reports to, owns, escalates to, same as) |
 | `bigcontext_link_roles.yaml` | What each link role means (added in 1.2), one line per role; the link table and `graph.md`'s roles table carry these |
+| `bigcontext_connection_types.yaml` | The catalog of a system's connection (added in 1.6): system roles, connection types and their settings, auth methods, secret stores and what a secret looks like; `guide.md`'s tables carry it |
 | `queries/`, `cypher/` | Ready-made questions, in SPARQL and Cypher; `queries/record/connections.rq` returns every link of the statements in force, from the record graph |
 | `generated/` | Files generated from the schema: JSON Schema, OWL, SHACL shapes, a JSON-LD context, and the link table (`bigcontext_links.json`: which field of which statement type links to which element, by which role, and the fact it gives) |
 | `examples/` | Example documents, each beside the source text it quotes |
@@ -237,7 +238,7 @@ Permanent address: `https://w3id.org/bigcontext-schema`.
 
 ## Citing
 
-Big Context & Company (2026). *BigContext Schema*, version 1.5.0. https://w3id.org/bigcontext-schema
+Big Context & Company (2026). *BigContext Schema*, version 1.6.0. https://w3id.org/bigcontext-schema
 
 `CITATION.cff` gives the same in a form citation tools read.
 

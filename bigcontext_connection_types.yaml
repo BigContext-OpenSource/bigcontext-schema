@@ -1,0 +1,683 @@
+# serves: F-056, F-064 — a system says how it is reached and where its secret is kept, never the secret
+# The closed lists a system's connection is written with, added in 1.6. A system (thing type `system`) states each part
+# as a HasProperty about it:
+#   standard_attribute: system_role      one of system_roles below
+#   standard_attribute: connection_type  one of connection_types below
+#   setting: <a setting>                 each setting its connection type needs, named as in `settings` below
+#   standard_attribute: auth_method      one of the auth methods its connection type allows
+#   standard_attribute: secret_store     one of secret_stores below, when the auth method holds a secret
+#   standard_attribute: credential_ref   the secret's name or address in that store, in the store's format
+#   standard_attribute: credential_env   the environment variable that holds the secret, as `environment_variable`
+#                                        below says; read before the store, or alone where there is no store
+# A secret is never written in a context file: no password, key or token is a setting, and the check refuses one.
+# A connection type names how a system is reached (its protocol or API), not the product: the product as the text
+# names it stays in `platform` (Aurora PostgreSQL is reached as postgres, MariaDB as mysql, Starburst as trino,
+# MotherDuck as duckdb, MinIO and Cloudflare R2 as s3 with an endpoint, Azure SQL, Synapse and Fabric warehouses as
+# sqlserver). The tools copy this file into their package; tools/scripts/build_spec.py writes guide.md's tables from it.
+added_in: "1.6"   # versioned with the specification
+
+applies_to: [system]
+
+system_roles:
+  data_system: It holds the organization's data (tables, files, documents, the data behind reports).
+  context_system: It holds context about data and work (definitions, rules, semantic models, catalogs, lineage).
+
+# Each setting's meaning, once. A connection type, an auth method or a secret store lists the ones it takes.
+settings:
+  account: The account identifier, as the vendor writes it (Snowflake's organization-account).
+  account_id: The account's number or id at the vendor.
+  app_id: The id of the app it signs in as (a GitHub App).
+  auth_source: The database that holds the user's credentials (MongoDB).
+  aws_account_id: The AWS account's 12-digit id.
+  base_url: The address of its web API or site, with https://.
+  billing_project: The project queries are billed to, when not the one that holds the data.
+  bootstrap_servers: The brokers to connect to first, as host:port pairs separated by commas.
+  branch: The branch to read.
+  bucket: The bucket's name, without s3:// or gs://.
+  catalog: The catalog to read (Unity Catalog, a Trino or Athena catalog).
+  catalog_id: The id of the account that owns the data catalog, when not the caller's.
+  client_id: The id of the app or service principal it signs in as; not a secret.
+  cloud_id: The deployment's cloud id (Elastic Cloud).
+  cluster_identifier: The cluster's name, when it signs in through the cloud's identity.
+  command: The command that starts a local server.
+  connection_string: The connection string without any password or key.
+  container: The container's name.
+  database: The database to read.
+  dataset: The default dataset.
+  driver: The driver's name or class.
+  dsn: The data source name configured on the host.
+  encrypt: Whether the connection is encrypted, true or false.
+  endpoint: The service address, for an S3-compatible store or a local endpoint.
+  environment_id: The environment's id.
+  host: The server's host name, without a scheme or a port.
+  host_key_fingerprint: The server's host key fingerprint, to check it is the expected server.
+  http_path: The path of the SQL warehouse or cluster endpoint.
+  http_scheme: http or https.
+  impersonate: The service account to act as (GCP).
+  index_pattern: The indexes to read, with wildcards.
+  installation_id: The id of the app's installation.
+  instance_connection_name: "The managed instance's connection name, project:region:instance (Cloud SQL, AlloyDB)."
+  location: The region or multi-region the data is in.
+  namespace: The namespace inside the account.
+  org_id: The organization's id in the service.
+  output_location: Where query results are written (an s3:// address).
+  path: The database file's path, or a MotherDuck name (md:analytics).
+  port: The port number.
+  prefix: The folder inside the bucket or container.
+  principal: The Kerberos principal it signs in as.
+  project: The project that holds the data or the content.
+  project_id: The project's id.
+  realm: The Kerberos realm.
+  region: The cloud region.
+  replica_set: The replica set's name.
+  role: The role it acts as inside the system.
+  role_arn: The AWS IAM role to assume.
+  schema: The default schema.
+  scope: The OAuth scope to ask for.
+  secret_account: The account inside the secret store (CyberArk Conjur).
+  secret_address: The secret store's address, with https://.
+  secret_appliance_url: The secret store's appliance address, with https://.
+  secret_connect_url: The address of a 1Password Connect server.
+  secret_gateway_url: The address of the secret store's gateway.
+  secret_host: The Databricks workspace that holds the secret.
+  secret_namespace: The secret store's namespace.
+  secret_region: The region of the secret store, when the reference does not give it.
+  server_url: The server's address, with https://.
+  service_name: The Oracle service name.
+  sid: The Oracle system identifier.
+  site: The site's content name (Tableau).
+  srv: Whether the host is a DNS seed list (mongodb+srv), true or false.
+  ssl_mode: How the connection uses TLS, in the driver's words (require, verify-full; REQUIRED, VERIFY_IDENTITY).
+  storage_account: The storage account's name.
+  table_prefix: The prefix the tables to read share.
+  tenant_id: The Microsoft Entra tenant's id.
+  tenant_url: The tenant's address, with https://.
+  tls: Whether the connection uses TLS, true or false.
+  token_name: The name of the access token; not the token.
+  token_url: The address tokens are asked from.
+  topic_pattern: The topics to read, with wildcards.
+  transport: How an MCP server is reached (streamable_http, sse, stdio).
+  url: The address, with its scheme.
+  user: The user it signs in as.
+  user_id: The user's id in the service.
+  warehouse: The compute warehouse that runs queries (Snowflake).
+  workgroup: The workgroup or serverless workgroup.
+  workspace: The workspace's name.
+  workspace_id: The workspace's id.
+
+# What the secret holds for each auth method: a secret with more than one field is stored as JSON with these field
+# names; with one field it may be the value alone. `settings` are what the method also needs, beside the type's.
+# A secret field belongs in the secret and is never a setting.
+
+# What a secret looks like when it is written out: the check refuses a value or a quote that matches one, from 1.6.
+secret_patterns:
+  private key: '-----BEGIN [A-Z ]*PRIVATE KEY( BLOCK)?-----'
+  password in an address: '://[^/\s:@;]*:(?![<{$*])[^/\s@;]+@'
+  password in a connection string: '(?i)(^|[;&?\s])(password|pwd|passwd)(=(?![<{$*]|null\b)[^\s;&]+|\s+=\s+(?![<{$*]|null\b)[^\s;&]+\s*;)'
+  password in JSON: '(?i)"(password|pwd|passwd|client_secret|private_key)"\s*:\s*"(?![<{$*])[^"\s]+"'
+  signature in a shared access address: '[?&]sig=[A-Za-z0-9%/+=]{16,}'
+  AWS access key: '\b(AKIA|ASIA)[A-Z2-7]{16}\b'
+  Google API key: '\bAIza[0-9A-Za-z_-]{35}\b'
+  GitHub token: '\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{40,}\b'
+  GitLab token: '\bglpat-[0-9A-Za-z_-]{20,}\b'
+  Slack token: '\bxox[abposr]-[A-Za-z0-9-]{10,}\b'
+  Stripe key: '\b(sk|rk)_(live|test)_[0-9A-Za-z]{16,}\b'
+  Databricks token: '\bdapi[0-9a-f]{32}\b'
+  API key: '\bsk-(?=[A-Za-z0-9_-]*[0-9])[A-Za-z0-9_-]{20,}\b'
+  JSON web token: '\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}'
+
+auth_methods:
+  none:
+    description: No sign-in.
+    secret_fields: []
+  password:
+    description: A user name and a password.
+    secret_fields: [password]
+    settings: [user]
+    examples: {user: context_reader}
+  key_pair:
+    description: A private key whose public key the system holds.
+    secret_fields: [private_key]
+    optional_secret_fields: [private_key_passphrase]
+    settings: [user]
+    examples: {user: context_reader}
+  token:
+    description: A personal access token, an API key, a bearer token or a service token.
+    secret_fields: [token]
+    optional: [token_name]
+  oauth_client_credentials:
+    description: An app or service principal signs in with its id and secret (OAuth client credentials).
+    secret_fields: [client_secret]
+    settings: [client_id]
+    optional: [tenant_id, token_url, scope]
+    examples: {client_id: 8d2f4a6c-context-reader}
+  oauth_user:
+    description: A person's sign-in kept as a refresh token (OAuth authorization code).
+    secret_fields: [refresh_token]
+    optional_secret_fields: [client_secret]
+    settings: [client_id]
+    examples: {client_id: 8d2f4a6c-context-reader}
+  service_account_key:
+    description: A Google service account's key file.
+    secret_fields: [key_json]
+  aws_access_key:
+    description: An AWS access key id and its secret access key.
+    secret_fields: [access_key_id, secret_access_key]
+  account_key:
+    description: A storage account's key (Azure).
+    secret_fields: [account_key]
+  tls_client_certificate:
+    description: A client certificate and its private key.
+    secret_fields: [certificate, private_key]
+  ssh_key:
+    description: An SSH private key.
+    secret_fields: [private_key]
+    optional_secret_fields: [passphrase]
+    settings: [user]
+    examples: {user: context_reader}
+  kerberos:
+    description: A Kerberos keytab.
+    secret_fields: [keytab]
+    settings: [principal]
+    optional: [realm]
+    examples: {principal: reader@ACME.EXAMPLE}
+  app_key:
+    description: An app's private key, with which it signs in as one installation of the app (a GitHub App).
+    secret_fields: [private_key]
+    settings: [app_id, installation_id]
+    examples: {app_id: "123456", installation_id: "7654321"}
+  workload_identity:
+    description: The runtime's own cloud identity (GCP workload identity, an AWS IAM role, an Azure managed identity), and the database sign-ins built on it (RDS, Cloud SQL and Redshift IAM); no secret is kept.
+    secret_fields: []
+    optional: [role_arn, impersonate, client_id, user]
+
+# Where a secret is kept. credential_ref is written in the store's format (ref_format, checked by ref_pattern).
+# readable_from: network, the runtime reads it over the network; inside_platform, only code running inside that
+# platform reads it; runtime_host, the runtime's own machine or container holds it.
+secret_stores:
+  gcp_secret_manager:
+    description: Google Cloud Secret Manager.
+    ref_format: projects/<project>[/locations/<region>]/secrets/<name>[/versions/<version or latest>]
+    ref_pattern: '^projects/[^/\s]+(/locations/[^/\s]+)?/secrets/[^/\s]+(/versions/[^/\s]+)?$'
+    example: projects/acme-prod/secrets/warehouse-reader/versions/latest
+    readable_from: network
+  aws_secrets_manager:
+    description: AWS Secrets Manager.
+    ref_format: an ARN (arn:aws:secretsmanager:<region>:<account>:secret:<name>) or a name with secret_region
+    ref_pattern: '^(arn:aws[a-z-]*:secretsmanager:[a-z0-9-]+:\d{12}:secret:\S+|[A-Za-z0-9/_+=.@-]+)$'
+    example: arn:aws:secretsmanager:eu-west-1:123456789012:secret:orders-reader
+    optional: [secret_region]
+    examples: {secret_region: eu-west-1}
+    readable_from: network
+  aws_ssm_parameter_store:
+    description: AWS Systems Manager Parameter Store, as a SecureString.
+    ref_format: /<path>/<name>, or an ARN
+    ref_pattern: '^(/[A-Za-z0-9_.\-/]+|arn:aws[a-z-]*:ssm:\S+)$'
+    example: /analytics/warehouse-reader
+    optional: [secret_region]
+    readable_from: network
+  azure_key_vault:
+    description: Azure Key Vault.
+    ref_format: https://<vault>.vault.azure.net/secrets/<name>[/<version>]
+    ref_pattern: '^https://[a-z0-9-]+\.vault\.(azure\.net|azure\.cn|usgovcloudapi\.net)/secrets/[A-Za-z0-9-]+(/[A-Za-z0-9]+)?$'
+    example: https://acme-kv.vault.azure.net/secrets/tableau-token
+    readable_from: network
+  hashicorp_vault:
+    description: HashiCorp Vault (or OpenBao), a key-value secret.
+    ref_format: <mount>/<path>#<field>
+    ref_pattern: '^[^\s#]+(#[^\s#]+)?$'
+    example: kv/data/analytics/warehouse#password
+    settings: [secret_address]
+    optional: [secret_namespace]
+    examples: {secret_address: https://vault.acme.example, secret_namespace: analytics}
+    readable_from: network
+  cyberark_conjur:
+    description: CyberArk Conjur.
+    ref_format: <variable id>
+    ref_pattern: '^\S+$'
+    example: analytics/warehouse/password
+    settings: [secret_appliance_url, secret_account]
+    examples: {secret_appliance_url: https://conjur.acme.example, secret_account: acme}
+    readable_from: network
+  akeyless:
+    description: Akeyless.
+    ref_format: /<path>/<name>
+    ref_pattern: '^/\S+$'
+    example: /analytics/warehouse-reader
+    optional: [secret_gateway_url]
+    examples: {secret_gateway_url: https://akeyless-gateway.acme.example}
+    readable_from: network
+  doppler:
+    description: Doppler.
+    ref_format: <project>/<config>/<name>
+    ref_pattern: '^[^/\s]+/[^/\s]+/[^/\s]+$'
+    example: analytics/prd/WAREHOUSE_PASSWORD
+    readable_from: network
+  onepassword:
+    description: 1Password, through a service account or a Connect server.
+    ref_format: op://<vault>/<item>/<field>
+    ref_pattern: '^op://[^/]+/[^/]+(/[^/]+)+$'
+    example: op://Data/warehouse-reader/password
+    optional: [secret_connect_url]
+    examples: {secret_connect_url: https://op-connect.acme.example}
+    readable_from: network
+  kubernetes_secret:
+    description: A Kubernetes secret.
+    ref_format: <namespace>/<name>#<key>
+    ref_pattern: '^[a-z0-9-]+/[a-z0-9.-]+#[A-Za-z0-9._-]+$'
+    example: analytics/warehouse-reader#password
+    readable_from: network
+  databricks_uc_secret:
+    description: A Databricks secret in Unity Catalog.
+    ref_format: <catalog>.<schema>.<secret>
+    ref_pattern: '^[^.\s]+\.[^.\s]+\.[^.\s]+$'
+    example: main.connections.warehouse_reader
+    optional: [secret_host]
+    examples: {secret_host: https://adb-1234567890123456.7.azuredatabricks.net}
+    readable_from: network
+  databricks_secret_scope:
+    description: A Databricks workspace secret scope; its value is read only inside Databricks (DBUtils).
+    ref_format: <scope>/<key>
+    ref_pattern: '^[^/\s]+/[^/\s]+$'
+    example: connections/warehouse-reader
+    optional: [secret_host]
+    readable_from: inside_platform
+  snowflake_secret:
+    description: A Snowflake secret; its value is read only by code running inside Snowflake.
+    ref_format: <database>.<schema>.<secret>
+    ref_pattern: '^[^.\s]+\.[^.\s]+\.[^.\s]+$'
+    example: security.connections.warehouse_reader
+    readable_from: inside_platform
+  mounted_file:
+    description: A file the runtime's container or host has mounted (a Docker or Kubernetes secret file).
+    ref_format: <absolute path>[#<field>]
+    ref_pattern: '^/\S+$'
+    example: /run/secrets/warehouse-reader
+    readable_from: runtime_host
+
+# The environment variable `credential_env` names. However it is set (a shell, a .env file the runtime loads into its
+# environment, a container, a CI or scheduler's secrets), the runtime reads the variable, never a file the context
+# names. Its name follows `name_pattern`. It holds the secret's value; a secret of several fields (`auth_methods`) is
+# JSON with those field names, or one variable per field, named <NAME><field_separator><FIELD> in capitals. A variable
+# named with `file_suffix` holds the path of a file that holds the value, for a value of several lines (a private key).
+# A runtime reads, in `order`, the first that gives the secret: the variable where its deployment allows it (a
+# production deployment may turn it off, so no stray variable stands in for the store), then the store.
+environment_variable:
+  name_pattern: '^[A-Z_][A-Z0-9_]*$'
+  field_separator: "__"
+  file_suffix: "_FILE"
+  order: [credential_env, secret_store]
+  example: {name: DATA_PLATFORM_READER, fields: [DATA_PLATFORM_READER__PRIVATE_KEY_FILE, DATA_PLATFORM_READER__PRIVATE_KEY_PASSPHRASE]}
+
+# Each connection type: its label, the roles a system of it usually has (the first is the one a form suggests), its
+# settings (`required`, `optional`, and `one_of`, alternatives of which one is given whole; the user a system signs in
+# as is its auth method's), `defaults`, an example of each setting it needs, the values a setting may take when they
+# are few (`values`), the auth methods it allows, the recommended first, and the settings it needs only with one of
+# them (`with_auth`).
+connection_types:
+
+  # Warehouses, lakehouses and query engines
+  snowflake:
+    label: Snowflake
+    roles: [data_system]
+    required: [account, warehouse]
+    optional: [role, database, schema]
+    examples: {account: myorg-myaccount, warehouse: ANALYTICS_WH}
+    auth: [key_pair, workload_identity, oauth_client_credentials, token, password]
+  databricks:
+    label: Databricks
+    roles: [data_system, context_system]
+    required: [host, http_path]
+    optional: [catalog, schema]
+    examples: {host: adb-1234567890123456.7.azuredatabricks.net, http_path: /sql/1.0/warehouses/abc123def456}
+    auth: [oauth_client_credentials, workload_identity, token]
+  bigquery:
+    label: Google BigQuery
+    roles: [data_system]
+    required: [project]
+    optional: [dataset, location, billing_project]
+    examples: {project: acme-analytics}
+    auth: [workload_identity, service_account_key, oauth_user]
+  redshift:
+    label: Amazon Redshift
+    roles: [data_system]
+    required: [database]
+    one_of: [[host], [workgroup, region], [cluster_identifier, region]]
+    optional: [port, schema]
+    defaults: {port: 5439}
+    examples: {database: analytics, host: analytics.abc123.eu-west-1.redshift.amazonaws.com}
+    auth: [workload_identity, password, aws_access_key]
+  athena:
+    label: Amazon Athena
+    roles: [data_system]
+    required: [region]
+    one_of: [[workgroup], [output_location]]
+    optional: [catalog, database]
+    defaults: {catalog: AwsDataCatalog}
+    examples: {region: eu-west-1, workgroup: primary}
+    auth: [workload_identity, aws_access_key]
+  trino:
+    label: Trino
+    roles: [data_system]
+    required: [host]
+    optional: [port, catalog, schema, http_scheme]
+    defaults: {port: 443, http_scheme: https}
+    values: {http_scheme: [http, https]}
+    examples: {host: trino.acme.example}
+    auth: [password, oauth_client_credentials, token, kerberos, tls_client_certificate]
+  dremio:
+    label: Dremio
+    roles: [data_system]
+    required: [host]
+    optional: [port]
+    defaults: {port: 443}
+    examples: {host: app.dremio.cloud}
+    auth: [token, password]
+  hive:
+    label: Apache Hive
+    roles: [data_system]
+    required: [host]
+    optional: [port, database]
+    defaults: {port: 10000}
+    examples: {host: hive.acme.example}
+    auth: [password, kerberos, none]
+  clickhouse:
+    label: ClickHouse
+    roles: [data_system]
+    required: [host]
+    optional: [port, database, tls]
+    defaults: {port: 8443, tls: "true"}
+    examples: {host: abc123.eu-west-1.aws.clickhouse.cloud}
+    auth: [password, tls_client_certificate]
+  teradata:
+    label: Teradata
+    roles: [data_system]
+    required: [host]
+    optional: [port, database]
+    defaults: {port: 1025}
+    examples: {host: teradata.acme.example}
+    auth: [password, kerberos]
+  sap_hana:
+    label: SAP HANA
+    roles: [data_system]
+    required: [host]
+    optional: [port, database, schema]
+    defaults: {port: 443}
+    examples: {host: abc123.hana.prod-eu10.hanacloud.ondemand.com}
+    auth: [password, tls_client_certificate, kerberos]
+  duckdb:
+    label: DuckDB
+    roles: [data_system]
+    required: [path]
+    examples: {path: /data/analytics.duckdb}
+    auth: [none, token]
+
+  # Operational databases
+  postgres:
+    label: PostgreSQL
+    roles: [data_system]
+    required: [database]
+    one_of: [[host], [instance_connection_name]]
+    optional: [port, schema, ssl_mode]
+    defaults: {port: 5432, ssl_mode: require}
+    values: {ssl_mode: [disable, allow, prefer, require, verify-ca, verify-full]}
+    examples: {database: orders, host: orders.cluster-abc123.eu-west-1.rds.amazonaws.com}
+    auth: [password, workload_identity, tls_client_certificate]
+  mysql:
+    label: MySQL
+    roles: [data_system]
+    required: [database]
+    one_of: [[host], [instance_connection_name]]
+    optional: [port, ssl_mode]
+    defaults: {port: 3306}
+    values: {ssl_mode: [DISABLED, PREFERRED, REQUIRED, VERIFY_CA, VERIFY_IDENTITY]}
+    examples: {database: shop, host: shop.cluster-abc123.eu-west-1.rds.amazonaws.com}
+    auth: [password, workload_identity, tls_client_certificate]
+  sqlserver:
+    label: Microsoft SQL Server
+    roles: [data_system]
+    required: [database]
+    one_of: [[host], [instance_connection_name]]
+    optional: [port, schema, encrypt]
+    defaults: {port: 1433, encrypt: "true"}
+    examples: {database: finance, host: acme-sql.database.windows.net}
+    auth: [oauth_client_credentials, workload_identity, password, kerberos]
+  oracle:
+    label: Oracle Database
+    roles: [data_system]
+    required: [host]
+    one_of: [[service_name], [sid]]
+    optional: [port, schema]
+    defaults: {port: 1521}
+    examples: {host: erp-db.acme.example, service_name: ERPPROD}
+    auth: [password, tls_client_certificate, kerberos]
+  db2:
+    label: IBM Db2
+    roles: [data_system]
+    required: [host, database]
+    optional: [port, schema]
+    defaults: {port: 50000}
+    examples: {host: db2.acme.example, database: SALES}
+    auth: [password, kerberos, tls_client_certificate]
+  mongodb:
+    label: MongoDB
+    roles: [data_system]
+    required: [host, database]
+    optional: [port, srv, auth_source, replica_set, tls]
+    defaults: {port: 27017}
+    examples: {host: cluster0.abc123.mongodb.net, database: app}
+    auth: [password, workload_identity, tls_client_certificate]
+  dynamodb:
+    label: Amazon DynamoDB
+    roles: [data_system]
+    required: [region]
+    optional: [table_prefix, endpoint]
+    examples: {region: eu-west-1}
+    auth: [workload_identity, aws_access_key]
+  neo4j:
+    label: Neo4j
+    roles: [data_system]
+    required: [url]
+    optional: [database]
+    examples: {url: neo4j+s://abc123.databases.neo4j.io}
+    auth: [password, token]
+  elasticsearch:
+    label: Elasticsearch
+    roles: [data_system]
+    one_of: [[url], [cloud_id]]
+    optional: [index_pattern]
+    examples: {url: https://search.acme.example:9200}
+    auth: [token, password]
+  kafka:
+    label: Apache Kafka
+    roles: [data_system]
+    required: [bootstrap_servers]
+    optional: [topic_pattern, tls]
+    examples: {bootstrap_servers: "broker-1.acme.example:9092,broker-2.acme.example:9092"}
+    auth: [password, tls_client_certificate, oauth_client_credentials, workload_identity]
+
+  # Object stores and file servers
+  s3:
+    label: Amazon S3
+    roles: [data_system]
+    required: [bucket]
+    optional: [region, prefix, endpoint]
+    examples: {bucket: acme-raw-data}
+    auth: [workload_identity, aws_access_key]
+  gcs:
+    label: Google Cloud Storage
+    roles: [data_system]
+    required: [bucket]
+    optional: [prefix, project]
+    examples: {bucket: acme-raw-data}
+    auth: [workload_identity, service_account_key]
+  azure_blob:
+    label: Azure Blob Storage and Data Lake Storage
+    roles: [data_system]
+    required: [storage_account, container]
+    optional: [prefix]
+    examples: {storage_account: acmedatalake, container: raw}
+    auth: [workload_identity, oauth_client_credentials, token, account_key]
+  sftp:
+    label: SFTP
+    roles: [data_system]
+    required: [host]
+    optional: [port, path, host_key_fingerprint]
+    defaults: {port: 22}
+    examples: {host: files.partner.example}
+    auth: [ssh_key, password]
+
+  # BI tools
+  looker:
+    label: Looker
+    roles: [data_system, context_system]
+    required: [base_url]
+    optional: [project]
+    examples: {base_url: https://acme.cloud.looker.com}
+    auth: [oauth_client_credentials]
+  tableau:
+    label: Tableau
+    roles: [data_system, context_system]
+    required: [server_url]
+    optional: [site, project]
+    examples: {server_url: https://prod-uk-a.online.tableau.com, token_name: context-reader}
+    auth: [token, password]
+    with_auth: {token: [token_name]}
+  power_bi:
+    label: Microsoft Power BI
+    roles: [data_system, context_system]
+    required: [tenant_id, workspace_id]
+    examples: {tenant_id: 00000000-0000-0000-0000-000000000000, workspace_id: 11111111-1111-1111-1111-111111111111}
+    auth: [oauth_client_credentials, oauth_user]
+  quicksight:
+    label: Amazon QuickSight
+    roles: [data_system, context_system]
+    required: [aws_account_id, region]
+    optional: [namespace]
+    defaults: {namespace: default}
+    examples: {aws_account_id: "123456789012", region: eu-west-1}
+    auth: [workload_identity, aws_access_key]
+  sigma:
+    label: Sigma
+    roles: [data_system, context_system]
+    required: [base_url]
+    examples: {base_url: https://aws-api.sigmacomputing.com}
+    auth: [oauth_client_credentials]
+  thoughtspot:
+    label: ThoughtSpot
+    roles: [data_system, context_system]
+    required: [host]
+    optional: [org_id]
+    examples: {host: acme.thoughtspot.cloud}
+    auth: [token, password]
+  metabase:
+    label: Metabase
+    roles: [data_system, context_system]
+    required: [base_url]
+    examples: {base_url: https://metabase.acme.example}
+    auth: [token, password]
+  superset:
+    label: Apache Superset
+    roles: [data_system, context_system]
+    required: [base_url]
+    examples: {base_url: https://superset.acme.example}
+    auth: [password, token]
+  qlik_sense:
+    label: Qlik Sense
+    roles: [data_system, context_system]
+    required: [tenant_url]
+    examples: {tenant_url: https://acme.eu.qlikcloud.com}
+    auth: [token, oauth_client_credentials]
+  mode:
+    label: Mode
+    roles: [data_system, context_system]
+    required: [workspace]
+    examples: {workspace: acme}
+    auth: [token]
+
+  # Catalogs, semantic layers and other context systems
+  git_repository:
+    label: A git repository
+    roles: [context_system]
+    required: [url]
+    optional: [branch, path]
+    examples: {url: https://github.com/acme/context.git}
+    auth: [token, app_key, ssh_key]
+  dbt_cloud:
+    label: dbt Cloud
+    roles: [context_system]
+    required: [base_url, account_id]
+    optional: [project_id, environment_id]
+    examples: {base_url: https://cloud.getdbt.com, account_id: "12345"}
+    auth: [token]
+  glue_data_catalog:
+    label: AWS Glue Data Catalog
+    roles: [context_system]
+    required: [region]
+    optional: [catalog_id]
+    examples: {region: eu-west-1}
+    auth: [workload_identity, aws_access_key]
+  datahub:
+    label: DataHub
+    roles: [context_system]
+    required: [url]
+    examples: {url: https://datahub.acme.example/gms}
+    auth: [token]
+  openmetadata:
+    label: OpenMetadata
+    roles: [context_system]
+    required: [url]
+    examples: {url: https://openmetadata.acme.example/api}
+    auth: [token]
+  atlan:
+    label: Atlan
+    roles: [context_system]
+    required: [base_url]
+    examples: {base_url: https://acme.atlan.com}
+    auth: [token]
+  alation:
+    label: Alation
+    roles: [context_system]
+    required: [base_url]
+    optional: [user_id]
+    examples: {base_url: https://acme.alationcloud.com}
+    auth: [token]
+  collibra:
+    label: Collibra
+    roles: [context_system]
+    required: [base_url]
+    examples: {base_url: https://acme.collibra.com}
+    auth: [oauth_client_credentials, password]
+  mcp_server:
+    label: An MCP server
+    roles: [context_system]
+    required: [transport]
+    one_of: [[url], [command]]
+    values: {transport: [streamable_http, sse, stdio]}
+    examples: {transport: streamable_http, url: https://mcp.acme.example/mcp}
+    auth: [none, oauth_user, oauth_client_credentials, token]
+
+  # Generic
+  jdbc:
+    label: A JDBC connection
+    roles: [data_system]
+    required: [url]
+    optional: [driver]
+    examples: {url: "jdbc:postgresql://db.acme.example:5432/sales"}
+    auth: [password, kerberos, tls_client_certificate]
+  odbc:
+    label: An ODBC connection
+    roles: [data_system]
+    one_of: [[dsn], [driver, connection_string]]
+    examples: {dsn: SalesWarehouse}
+    auth: [password, kerberos]
+  http_api:
+    label: An HTTP API
+    roles: [data_system]
+    required: [base_url]
+    examples: {base_url: https://api.partner.example/v2}
+    auth: [none, token, oauth_client_credentials, oauth_user, password]
+  other:
+    label: Another way, described in the system's definition
+    roles: [data_system]
+    auth: [none, password, token, oauth_client_credentials, oauth_user, workload_identity, key_pair]

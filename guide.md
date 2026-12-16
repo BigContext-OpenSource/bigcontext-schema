@@ -135,6 +135,8 @@ Meaning
   text's words, and its `timeout` (`{value: "30", unit: seconds}`); the `schedule` a job or a refresh runs on, in the
   text's words; a document's `language`, as a tag (en), and the `digest` of its content (sha256:9f2c1ab4); and the
   `null_handling` of a metric or a dimension, how empty values are treated when it is computed.
+  From 1.6: how a system is reached, its `system_role`, `connection_type`, `auth_method`, `secret_store` and `credential_env`,
+  and each setting its connection type takes in the field `setting` (see "A system's connection").
   A calendar concept's settings are `year_start` (in the text's words: "the Sunday nearest 1 February"),
   `week_start` (the day, in English: Monday), `week_pattern` (4-4-5, 4-5-4 or 5-4-4) and `day_start` (when a business day starts, HH:MM:
   "a sales day runs from 04:00", with its zone a time_zone property; in YAML write the time in quotes, `value: "10:00"`, since
@@ -802,6 +804,154 @@ both ways. Some links follow from others and are not written: `graph.md` ("Facts
   these tables") is one statement for each thing of the set.
 - **A job and its tables.** `Triggers` with the table it writes in the action's `objects`, a source in `objects` and
   the target in `to`, and the table's own `DerivedFrom` with the job in `via`.
+
+## A system's connection
+
+From 1.6. A system (thing type `system`) says how it is reached, each part as a `HasProperty` about it:
+
+- `standard_attribute: system_role`: `data_system` when it holds the organization's data, `context_system` when it
+  holds context about data and work (definitions, rules, semantic models, catalogs). A system that holds both gives
+  two statements: `system_role` takes several values, so each value is a statement of its own (its id ends in the
+  value, `s.<system>.has_property.system_role_data_system`) and neither replaces the other.
+- `standard_attribute: connection_type`: how it is reached, one of the types below. The type names the protocol or
+  API, not the product: the product as the text names it stays in `platform` (Aurora PostgreSQL is `postgres`,
+  MariaDB `mysql`, Starburst `trino`, MinIO or Cloudflare R2 `s3` with an `endpoint`, Azure SQL and Fabric
+  warehouses `sqlserver`). A system reached two ways is two systems.
+- One statement per setting, with the setting's name in `setting` (`setting: account`, `property_value:
+  {value: myorg-myaccount}`), never in `attribute`, which names a concept. Give the settings the text says; the
+  tables say which each type needs. The user a system is signed in as is a setting of its auth method (`user`).
+  A system's settings say its address: give `web_address` only for a page people open.
+- `standard_attribute: auth_method`: how it is signed in to, one its type allows.
+- `standard_attribute: secret_store` and `standard_attribute: credential_ref`: when the auth method holds a secret,
+  the store it is kept in and its name or address there, in the store's form.
+- `standard_attribute: credential_env`: the name of the environment variable that holds the secret (capitals, digits
+  and `_`: `DATA_PLATFORM_READER`). However the variable is set, in a shell, by a `.env` file the runtime loads, in a
+  container or by a scheduler's secrets, the context names the variable and never the file. A runtime reads the
+  variable first, where its deployment allows it, then the store; a production deployment may turn the variable off.
+  A system with no store gives `credential_env` alone. A secret of several fields is JSON with the fields the auth
+  method's table gives, or one variable per field, `DATA_PLATFORM_READER__PRIVATE_KEY_PASSPHRASE`; a variable whose
+  name ends `_FILE` holds the path of a file with the value, for a value of several lines such as a private key
+  (`DATA_PLATFORM_READER__PRIVATE_KEY_FILE`).
+
+A system's connection is how whoever reads the organization's context reaches the system: a sentence that says who
+reads it ("the reporting tool reads it as REPORTER") gives a `setting: user`, not a system of the reader's own nor a
+`HasAccess`. The name a token is kept under at the vendor is `setting: token_name`.
+
+Never write a secret: no password, private key, token or client secret is a value, and no address carries a password
+(`postgres://reader:...@host`). The check refuses each. A text that gives a secret gives only where it should be kept:
+leave the secret out.
+
+"Our warehouse is Snowflake, account myorg-myaccount, warehouse ANALYTICS_WH, read as CONTEXT_READER with a key
+pair kept in Google Secret Manager as projects/acme/secrets/sf-reader; on a developer's machine the key is in
+SF_READER":
+
+```yaml
+things:
+  - {id: t.data_platform, label: data platform, thing_type: system}
+statements:
+  - {id: s.dp.role, predicate: HasProperty, subject: t.data_platform, standard_attribute: system_role, property_value: {value: data_system}}
+  - {id: s.dp.type, predicate: HasProperty, subject: t.data_platform, standard_attribute: connection_type, property_value: {value: snowflake}}
+  - {id: s.dp.account, predicate: HasProperty, subject: t.data_platform, setting: account, property_value: {value: myorg-myaccount}}
+  - {id: s.dp.warehouse, predicate: HasProperty, subject: t.data_platform, setting: warehouse, property_value: {value: ANALYTICS_WH}}
+  - {id: s.dp.user, predicate: HasProperty, subject: t.data_platform, setting: user, property_value: {value: CONTEXT_READER}}
+  - {id: s.dp.auth, predicate: HasProperty, subject: t.data_platform, standard_attribute: auth_method, property_value: {value: key_pair}}
+  - {id: s.dp.store, predicate: HasProperty, subject: t.data_platform, standard_attribute: secret_store, property_value: {value: gcp_secret_manager}}
+  - {id: s.dp.ref, predicate: HasProperty, subject: t.data_platform, standard_attribute: credential_ref, property_value: {value: projects/acme/secrets/sf-reader}}
+  - {id: s.dp.env, predicate: HasProperty, subject: t.data_platform, standard_attribute: credential_env, property_value: {value: SF_READER}}
+```
+
+with "on a developer's machine the key is in SF_READER" for the last.
+
+(each with its `evidence`, left out here). The lists are `bigcontext_connection_types.yaml`, which also gives each
+setting's meaning.
+
+<!-- connections: generated by tools/scripts/build_spec.py from bigcontext_connection_types.yaml; do not edit -->
+| connection_type | Settings it needs | Settings it may give | auth_method (recommended first) |
+|---|---|---|---|
+| `snowflake` (Snowflake) | `account`, `warehouse` | `role`, `database`, `schema` | `key_pair`, `workload_identity`, `oauth_client_credentials`, `token`, `password` |
+| `databricks` (Databricks) | `host`, `http_path` | `catalog`, `schema` | `oauth_client_credentials`, `workload_identity`, `token` |
+| `bigquery` (Google BigQuery) | `project` | `dataset`, `location`, `billing_project` | `workload_identity`, `service_account_key`, `oauth_user` |
+| `redshift` (Amazon Redshift) | `database`; and `host` or `workgroup` + `region` or `cluster_identifier` + `region` | `port`, `schema` | `workload_identity`, `password`, `aws_access_key` |
+| `athena` (Amazon Athena) | `region`; and `workgroup` or `output_location` | `catalog`, `database` | `workload_identity`, `aws_access_key` |
+| `trino` (Trino) | `host` | `port`, `catalog`, `schema`, `http_scheme` | `password`, `oauth_client_credentials`, `token`, `kerberos`, `tls_client_certificate` |
+| `dremio` (Dremio) | `host` | `port` | `token`, `password` |
+| `hive` (Apache Hive) | `host` | `port`, `database` | `password`, `kerberos`, `none` |
+| `clickhouse` (ClickHouse) | `host` | `port`, `database`, `tls` | `password`, `tls_client_certificate` |
+| `teradata` (Teradata) | `host` | `port`, `database` | `password`, `kerberos` |
+| `sap_hana` (SAP HANA) | `host` | `port`, `database`, `schema` | `password`, `tls_client_certificate`, `kerberos` |
+| `duckdb` (DuckDB) | `path` | none | `none`, `token` |
+| `postgres` (PostgreSQL) | `database`; and `host` or `instance_connection_name` | `port`, `schema`, `ssl_mode` | `password`, `workload_identity`, `tls_client_certificate` |
+| `mysql` (MySQL) | `database`; and `host` or `instance_connection_name` | `port`, `ssl_mode` | `password`, `workload_identity`, `tls_client_certificate` |
+| `sqlserver` (Microsoft SQL Server) | `database`; and `host` or `instance_connection_name` | `port`, `schema`, `encrypt` | `oauth_client_credentials`, `workload_identity`, `password`, `kerberos` |
+| `oracle` (Oracle Database) | `host`; and `service_name` or `sid` | `port`, `schema` | `password`, `tls_client_certificate`, `kerberos` |
+| `db2` (IBM Db2) | `host`, `database` | `port`, `schema` | `password`, `kerberos`, `tls_client_certificate` |
+| `mongodb` (MongoDB) | `host`, `database` | `port`, `srv`, `auth_source`, `replica_set`, `tls` | `password`, `workload_identity`, `tls_client_certificate` |
+| `dynamodb` (Amazon DynamoDB) | `region` | `table_prefix`, `endpoint` | `workload_identity`, `aws_access_key` |
+| `neo4j` (Neo4j) | `url` | `database` | `password`, `token` |
+| `elasticsearch` (Elasticsearch) | `url` or `cloud_id` | `index_pattern` | `token`, `password` |
+| `kafka` (Apache Kafka) | `bootstrap_servers` | `topic_pattern`, `tls` | `password`, `tls_client_certificate`, `oauth_client_credentials`, `workload_identity` |
+| `s3` (Amazon S3) | `bucket` | `region`, `prefix`, `endpoint` | `workload_identity`, `aws_access_key` |
+| `gcs` (Google Cloud Storage) | `bucket` | `prefix`, `project` | `workload_identity`, `service_account_key` |
+| `azure_blob` (Azure Blob Storage and Data Lake Storage) | `storage_account`, `container` | `prefix` | `workload_identity`, `oauth_client_credentials`, `token`, `account_key` |
+| `sftp` (SFTP) | `host` | `port`, `path`, `host_key_fingerprint` | `ssh_key`, `password` |
+| `looker` (Looker) | `base_url` | `project` | `oauth_client_credentials` |
+| `tableau` (Tableau) | `server_url`; with `token`, `token_name` | `site`, `project` | `token`, `password` |
+| `power_bi` (Microsoft Power BI) | `tenant_id`, `workspace_id` | none | `oauth_client_credentials`, `oauth_user` |
+| `quicksight` (Amazon QuickSight) | `aws_account_id`, `region` | `namespace` | `workload_identity`, `aws_access_key` |
+| `sigma` (Sigma) | `base_url` | none | `oauth_client_credentials` |
+| `thoughtspot` (ThoughtSpot) | `host` | `org_id` | `token`, `password` |
+| `metabase` (Metabase) | `base_url` | none | `token`, `password` |
+| `superset` (Apache Superset) | `base_url` | none | `password`, `token` |
+| `qlik_sense` (Qlik Sense) | `tenant_url` | none | `token`, `oauth_client_credentials` |
+| `mode` (Mode) | `workspace` | none | `token` |
+| `git_repository` (A git repository) | `url` | `branch`, `path` | `token`, `app_key`, `ssh_key` |
+| `dbt_cloud` (dbt Cloud) | `base_url`, `account_id` | `project_id`, `environment_id` | `token` |
+| `glue_data_catalog` (AWS Glue Data Catalog) | `region` | `catalog_id` | `workload_identity`, `aws_access_key` |
+| `datahub` (DataHub) | `url` | none | `token` |
+| `openmetadata` (OpenMetadata) | `url` | none | `token` |
+| `atlan` (Atlan) | `base_url` | none | `token` |
+| `alation` (Alation) | `base_url` | `user_id` | `token` |
+| `collibra` (Collibra) | `base_url` | none | `oauth_client_credentials`, `password` |
+| `mcp_server` (An MCP server) | `transport`; and `url` or `command` | none | `none`, `oauth_user`, `oauth_client_credentials`, `token` |
+| `jdbc` (A JDBC connection) | `url` | `driver` | `password`, `kerberos`, `tls_client_certificate` |
+| `odbc` (An ODBC connection) | `dsn` or `driver` + `connection_string` | none | `password`, `kerberos` |
+| `http_api` (An HTTP API) | `base_url` | none | `none`, `token`, `oauth_client_credentials`, `oauth_user`, `password` |
+| `other` (Another way, described in the system's definition) | none | none | `none`, `password`, `token`, `oauth_client_credentials`, `oauth_user`, `workload_identity`, `key_pair` |
+
+| auth_method | What the secret holds | Settings it also needs | Settings it may give |
+|---|---|---|---|
+| `none` | no secret | none | none |
+| `password` | `password` | `user` | none |
+| `key_pair` | `private_key` (optional `private_key_passphrase`) | `user` | none |
+| `token` | `token` | none | `token_name` |
+| `oauth_client_credentials` | `client_secret` | `client_id` | `tenant_id`, `token_url`, `scope` |
+| `oauth_user` | `refresh_token` (optional `client_secret`) | `client_id` | none |
+| `service_account_key` | `key_json` | none | none |
+| `aws_access_key` | `access_key_id`, `secret_access_key` | none | none |
+| `account_key` | `account_key` | none | none |
+| `tls_client_certificate` | `certificate`, `private_key` | none | none |
+| `ssh_key` | `private_key` (optional `passphrase`) | `user` | none |
+| `kerberos` | `keytab` | `principal` | `realm` |
+| `app_key` | `private_key` | `app_id`, `installation_id` | none |
+| `workload_identity` | no secret | none | `role_arn`, `impersonate`, `client_id`, `user` |
+
+| secret_store | credential_ref | Settings it also needs | Read from |
+|---|---|---|---|
+| `gcp_secret_manager` (Google Cloud Secret Manager) | `projects/<project>[/locations/<region>]/secrets/<name>[/versions/<version or latest>]` | none | the network |
+| `aws_secrets_manager` (AWS Secrets Manager) | `an ARN (arn:aws:secretsmanager:<region>:<account>:secret:<name>) or a name with secret_region` | none (optional `secret_region`) | the network |
+| `aws_ssm_parameter_store` (AWS Systems Manager Parameter Store, as a SecureString) | `/<path>/<name>, or an ARN` | none (optional `secret_region`) | the network |
+| `azure_key_vault` (Azure Key Vault) | `https://<vault>.vault.azure.net/secrets/<name>[/<version>]` | none | the network |
+| `hashicorp_vault` (HashiCorp Vault (or OpenBao), a key-value secret) | `<mount>/<path>#<field>` | `secret_address` (optional `secret_namespace`) | the network |
+| `cyberark_conjur` (CyberArk Conjur) | `<variable id>` | `secret_appliance_url`, `secret_account` | the network |
+| `akeyless` (Akeyless) | `/<path>/<name>` | none (optional `secret_gateway_url`) | the network |
+| `doppler` (Doppler) | `<project>/<config>/<name>` | none | the network |
+| `onepassword` (1Password, through a service account or a Connect server) | `op://<vault>/<item>/<field>` | none (optional `secret_connect_url`) | the network |
+| `kubernetes_secret` (A Kubernetes secret) | `<namespace>/<name>#<key>` | none | the network |
+| `databricks_uc_secret` (A Databricks secret in Unity Catalog) | `<catalog>.<schema>.<secret>` | none (optional `secret_host`) | the network |
+| `databricks_secret_scope` (A Databricks workspace secret scope; its value is read only inside Databricks (DBUtils)) | `<scope>/<key>` | none (optional `secret_host`) | inside that platform only |
+| `snowflake_secret` (A Snowflake secret; its value is read only by code running inside Snowflake) | `<database>.<schema>.<secret>` | none | inside that platform only |
+| `mounted_file` (A file the runtime's container or host has mounted (a Docker or Kubernetes secret file)) | `<absolute path>[#<field>]` | none | the runtime's host |
+<!-- end of connections -->
 
 ## Before you finish
 

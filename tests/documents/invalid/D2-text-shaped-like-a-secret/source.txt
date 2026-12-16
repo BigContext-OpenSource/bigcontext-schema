@@ -1,0 +1,8 @@
+The data platform is Snowflake, and it holds the organization's data.
+Its account is myorg-myaccount and queries run on the ANALYTICS_WH warehouse.
+We read it as CONTEXT_READER, signing in with a key pair.
+The private key is kept in Google Secret Manager as projects/acme-prod/secrets/sf-reader/versions/latest.
+On a developer's machine the key is in the environment variable SF_READER.
+The semantic layer is Looker, which holds our definitions of metrics.
+Looker is at https://acme.cloud.looker.com, and we sign in to it as an app.
+The app's id is 8d2f4a6c-context-reader, and its secret is kept in Azure Key Vault as https://acme-kv.vault.azure.net/secrets/looker-app.

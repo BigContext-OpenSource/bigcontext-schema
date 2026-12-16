@@ -2,7 +2,7 @@
 id: https://w3id.org/bigcontext-schema
 name: bigcontext_schema
 title: BigContext Schema
-version: 1.5.0
+version: 1.6.0
 description: >-
   A small, closed set of building blocks for expressing business context taken from natural language:
   simple rules, long procedures, company structure, data and mappings. Tier 1 is the element types, tier 2 the
@@ -419,8 +419,15 @@ classes:
     slot_usage:
       subject: {required: true}
       attribute: {description: "A concept naming the attribute, when no standard attribute fits."}
-      standard_attribute: {description: "The attribute from the fixed vocabulary (give this or attribute)."}
+      standard_attribute: {description: "The attribute from the fixed vocabulary (give this, attribute or setting)."}
       property_value: {required: true}
+    attributes:
+      setting:
+        description: >-
+          A setting of a system's connection, named as bigcontext_connection_types.yaml names it (account, host,
+          warehouse, bucket): the system is the subject, and its connection_type says which settings it takes. Never
+          a secret. Added in 1.6.
+        annotations: {added_in: "1.6"}
   UsedFor:
     is_a: Statement
     description: What an element is for (or, negated, not for).
@@ -1241,7 +1248,12 @@ enums:
       idempotent: {description: "Whether doing it again with the same input changes nothing more: true or false. Added in 1.4.", annotations: {added_in: "1.4"}}
       digest: {description: "A digest of something's content, with its algorithm (sha256:9f2c1ab4). Added in 1.4.", annotations: {added_in: "1.4"}}
       language: {description: "The language something is written in, as a language tag (en, de-CH). Added in 1.4.", annotations: {added_in: "1.4"}}
-      credential_ref: {description: "Where the secret that gives access is kept: its name or address in a secret store, never the secret. Added in 1.4.", annotations: {added_in: "1.4"}}
+      credential_ref: {description: "Where the secret that gives access is kept: its name or address in a secret store, never the secret; from 1.6, in the form of the store its secret_store names (bigcontext_connection_types.yaml). Added in 1.4.", annotations: {added_in: "1.4"}}
+      system_role: {description: "Whether a system holds the organization's data (data_system) or context about data and work (context_system); a system that holds both gives both, one statement each: this attribute takes several values, so a statement's key includes its value. Added in 1.6.", annotations: {added_in: "1.6", several_values: true}}
+      connection_type: {description: "How a system is reached, one of the connection types of bigcontext_connection_types.yaml (snowflake, postgres, s3, tableau, mcp_server); the settings that type takes are each a HasProperty that names the setting in setting. Added in 1.6.", annotations: {added_in: "1.6"}}
+      auth_method: {description: "How a system is signed in to, one of the auth methods of bigcontext_connection_types.yaml its connection type allows (key_pair, password, workload_identity). Added in 1.6.", annotations: {added_in: "1.6"}}
+      credential_env: {description: "The name of the environment variable that holds a system's secret, however it is set (a shell, a .env file the runtime loads, a container, a scheduler's secrets); read before its secret_store, or alone where there is none (bigcontext_connection_types.yaml, environment_variable). Never the secret. Added in 1.6.", annotations: {added_in: "1.6"}}
+      secret_store: {description: "Where a system's secret is kept, one of the secret stores of bigcontext_connection_types.yaml (gcp_secret_manager, aws_secrets_manager, azure_key_vault); the secret's name there is its credential_ref. Added in 1.6.", annotations: {added_in: "1.6"}}
   ProgressEnum:
     permissible_values: {pending: {}, in_progress: {}, nearly_done: {}, done: {}, overdue: {}, blocked: {}, dropped: {}}
   DecisionStatusEnum:

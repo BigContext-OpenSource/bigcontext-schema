@@ -1,0 +1,4 @@
+conforms: false
+breaks: D2
+reference_checker_says:
+- 't.data_platform signs in by ssh_key, which snowflake does not allow. Allowed: key_pair, workload_identity, oauth_client_credentials, token, password.'

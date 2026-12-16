@@ -3,6 +3,32 @@
 What changed in each version of BigContext Schema. Versions follow the rules in the README: patch, minor and major,
 with drafts (`0.9.x-draft`) before 1.0.
 
+## 1.6.0 (2026-12-15)
+
+A minor version: it adds five standard attributes, a field of HasProperty, a catalog of connection types and two
+optional keys of a repository's registry. Every 1.5.0 document is valid and keeps its meaning.
+
+A system's connection
+- `bigcontext_connection_types.yaml`, the catalog: the system roles (`data_system`, `context_system`), 49 connection
+  types with the settings each needs and takes and the auth methods it allows, 14 auth methods with what each one's
+  secret holds, 14 secret stores with the form of a reference in each, how an environment variable holds a secret, each setting's meaning, and the patterns of a
+  secret written out. A connection type may name settings it needs only with one auth method (`with_auth`).
+- StandardAttributeEnum: `system_role`, `connection_type`, `auth_method`, `secret_store`, and `credential_env`, the
+  environment variable that holds the secret (from a shell, a `.env` file the runtime loads, a container), read before
+  the store or alone. `credential_ref` (1.4) is written in its store's form.
+- HasProperty `setting`: a setting of a system's connection, named as the catalog names it.
+- D2 from 1.6 (`conformance.md`): the values are the catalog's; a setting is never a secret; nothing in a document
+  looks like a secret; a connection is a system's, one per system, signed in to as its type allows, with only the
+  settings its type, auth methods and stores take, and its reference in its store's form.
+- Guide: "A system's connection", with the catalog's tables.
+
+A repository
+- An item of a kind's `complete_with` may give its `words` and `of`, the element types it is asked of. A kind may
+  give `settings_from: connection_types`: a system of it is complete with each setting its connection needs and
+  where its secret is kept; `settings` in `mandatory` marks them mandatory.
+- A HasProperty's key includes its setting, and, for a standard attribute the schema marks as taking several values
+  (`several_values`: `system_role`), its value: a system that holds data and context gives both roles.
+
 ## 1.5.0 (2026-11-21)
 
 A minor version: it adds five graph facts, an optional key of a repository's registry and a section of the guide. Every

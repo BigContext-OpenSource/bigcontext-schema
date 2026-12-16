@@ -1,0 +1,4 @@
+conforms: false
+breaks: D2
+reference_checker_says:
+- 'Statement s.B.5 (HasProperty) gives the setting ''password'', which belongs in the secret: a context file never holds a secret. Keep it in a secret store and give the store as secret_store and the secret''s name there as credential_ref, or keep it in an environment variable and give its name as credential_env.'

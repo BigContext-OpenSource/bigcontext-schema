@@ -1,0 +1,144 @@
+source:
+  id: added-in-1-6
+  title: What BigContext Schema 1.6 adds
+things:
+- id: t.data_platform
+  label: data platform
+  thing_type: system
+  evidence:
+  - quote: The data platform
+- id: t.looker
+  label: Looker
+  thing_type: system
+  evidence:
+  - quote: The semantic layer is Looker
+statements:
+- id: s.B.1
+  predicate: HasProperty
+  subject: t.data_platform
+  standard_attribute: system_role
+  property_value:
+    value: data_system
+  evidence:
+  - quote: it holds the organization's data.
+- id: s.B.2
+  predicate: HasProperty
+  subject: t.data_platform
+  standard_attribute: connection_type
+  property_value:
+    value: snowflake
+  evidence:
+  - quote: The data platform is Snowflake
+- id: s.B.3
+  predicate: HasProperty
+  subject: t.data_platform
+  setting: account
+  property_value:
+    value: myorg-myaccount
+  evidence:
+  - quote: Its account is myorg-myaccount
+- id: s.B.4
+  predicate: HasProperty
+  subject: t.data_platform
+  setting: warehouse
+  property_value:
+    value: ANALYTICS_WH
+  evidence:
+  - quote: queries run on the ANALYTICS_WH warehouse.
+- id: s.B.5
+  predicate: HasProperty
+  subject: t.data_platform
+  setting: user
+  property_value:
+    value: CONTEXT_READER
+  evidence:
+  - quote: We read it as CONTEXT_READER
+- id: s.B.6
+  predicate: HasProperty
+  subject: t.data_platform
+  standard_attribute: auth_method
+  property_value:
+    value: key_pair
+  evidence:
+  - quote: signing in with a key pair.
+- id: s.B.7
+  predicate: HasProperty
+  subject: t.data_platform
+  standard_attribute: secret_store
+  property_value:
+    value: gcp_secret_manager
+  evidence:
+  - quote: The private key is kept in Google Secret Manager
+- id: s.B.8
+  predicate: HasProperty
+  subject: t.data_platform
+  standard_attribute: credential_ref
+  property_value:
+    value: sf-reader
+  evidence:
+  - quote: The private key is kept in Google Secret Manager as projects/acme-prod/secrets/sf-reader/versions/latest.
+- id: s.B.16
+  predicate: HasProperty
+  subject: t.data_platform
+  standard_attribute: credential_env
+  property_value:
+    value: SF_READER
+  evidence:
+  - quote: On a developer's machine the key is in the environment variable SF_READER.
+- id: s.B.9
+  predicate: HasProperty
+  subject: t.looker
+  standard_attribute: system_role
+  property_value:
+    value: context_system
+  evidence:
+  - quote: which holds our definitions of metrics.
+- id: s.B.10
+  predicate: HasProperty
+  subject: t.looker
+  standard_attribute: connection_type
+  property_value:
+    value: looker
+  evidence:
+  - quote: The semantic layer is Looker
+- id: s.B.11
+  predicate: HasProperty
+  subject: t.looker
+  setting: base_url
+  property_value:
+    value: https://acme.cloud.looker.com
+  evidence:
+  - quote: Looker is at https://acme.cloud.looker.com
+- id: s.B.12
+  predicate: HasProperty
+  subject: t.looker
+  standard_attribute: auth_method
+  property_value:
+    value: oauth_client_credentials
+  evidence:
+  - quote: we sign in to it as an app.
+- id: s.B.13
+  predicate: HasProperty
+  subject: t.looker
+  setting: client_id
+  property_value:
+    value: 8d2f4a6c-context-reader
+  evidence:
+  - quote: The app's id is 8d2f4a6c-context-reader
+- id: s.B.14
+  predicate: HasProperty
+  subject: t.looker
+  standard_attribute: secret_store
+  property_value:
+    value: azure_key_vault
+  evidence:
+  - quote: its secret is kept in Azure Key Vault
+- id: s.B.15
+  predicate: HasProperty
+  subject: t.looker
+  standard_attribute: credential_ref
+  property_value:
+    value: https://acme-kv.vault.azure.net/secrets/looker-app
+  evidence:
+  - quote: its secret is kept in Azure Key Vault as https://acme-kv.vault.azure.net/secrets/looker-app.
+schema_version: 1.6.0

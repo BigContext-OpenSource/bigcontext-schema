@@ -1,0 +1,17 @@
+conforms: false
+breaks: D1
+reference_checker_says:
+- Statement s.B.1 (HasProperty) uses 'system_role' in 'standard_attribute', a value from 1.6; this document follows 1.5.0.
+- Statement s.B.2 (HasProperty) uses 'connection_type' in 'standard_attribute', a value from 1.6; this document follows 1.5.0.
+- Statement s.B.3 (HasProperty) uses 'setting', a field from 1.6; this document follows 1.5.0.
+- Statement s.B.4 (HasProperty) uses 'setting', a field from 1.6; this document follows 1.5.0.
+- Statement s.B.5 (HasProperty) uses 'setting', a field from 1.6; this document follows 1.5.0.
+- Statement s.B.6 (HasProperty) uses 'auth_method' in 'standard_attribute', a value from 1.6; this document follows 1.5.0.
+- Statement s.B.7 (HasProperty) uses 'secret_store' in 'standard_attribute', a value from 1.6; this document follows 1.5.0.
+- Statement s.B.16 (HasProperty) uses 'credential_env' in 'standard_attribute', a value from 1.6; this document follows 1.5.0.
+- Statement s.B.9 (HasProperty) uses 'system_role' in 'standard_attribute', a value from 1.6; this document follows 1.5.0.
+- Statement s.B.10 (HasProperty) uses 'connection_type' in 'standard_attribute', a value from 1.6; this document follows 1.5.0.
+- Statement s.B.11 (HasProperty) uses 'setting', a field from 1.6; this document follows 1.5.0.
+- Statement s.B.12 (HasProperty) uses 'auth_method' in 'standard_attribute', a value from 1.6; this document follows 1.5.0.
+- Statement s.B.13 (HasProperty) uses 'setting', a field from 1.6; this document follows 1.5.0.
+- Statement s.B.14 (HasProperty) uses 'secret_store' in 'standard_attribute', a value from 1.6; this document follows 1.5.0.

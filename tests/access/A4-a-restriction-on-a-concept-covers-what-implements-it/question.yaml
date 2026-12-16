@@ -1,0 +1,48 @@
+rule: A4
+about: A denial said of a concept covers the column that implements it; one said of a segment implemented with filters covers the whole table.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.3
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: denied
+    party: t.lee
+    rests_on:
+    - s.4
+- party: t.lee
+  privilege: read
+  object: t.sales.orders.amount
+  expected:
+    open: false
+    code: denied
+    party: t.lee
+    rests_on:
+    - s.4
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []

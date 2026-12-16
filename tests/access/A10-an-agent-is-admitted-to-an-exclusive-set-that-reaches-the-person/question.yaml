@@ -1,0 +1,33 @@
+rule: A10
+about: An exclusive grant to a team closes the table for an agent alone, and not for the agent acting with a member of the team.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: others-only
+    party: t.analyst
+    rests_on:
+    - s.1
+- party: t.analyst
+  with: t.dana
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  with: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: others-only
+    party: t.lee
+    rests_on:
+    - s.1

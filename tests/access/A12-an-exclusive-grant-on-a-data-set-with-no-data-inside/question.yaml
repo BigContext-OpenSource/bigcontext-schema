@@ -1,0 +1,30 @@
+rule: A12
+about: An exclusive grant to read a data set that holds no table closes the table nothing places, for the parties it does not reach.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.raw_orders
+  expected:
+    open: false
+    code: may-be-inside
+    party: t.lee
+    rests_on:
+    - s.1
+- party: t.dana
+  privilege: read
+  object: t.raw_orders
+  expected:
+    open: true
+    code: default
+    party: t.dana
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []

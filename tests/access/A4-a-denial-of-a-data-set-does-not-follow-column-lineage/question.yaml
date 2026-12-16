@@ -1,0 +1,39 @@
+rule: A4
+about: A denial said of a data set closes the columns inside it and not a column derived from one of them; a mask said of that column itself does.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.staging.raw_orders.amount
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.3
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders.amount
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: t.sales.orders.amount
+  expected:
+    open: false
+    code: masked
+    party: t.lee
+    rests_on:
+    - s.4

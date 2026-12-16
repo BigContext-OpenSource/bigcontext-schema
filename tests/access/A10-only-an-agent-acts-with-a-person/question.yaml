@@ -1,0 +1,32 @@
+rule: A10
+about: A person acting with an agent, a person with a person and an agent with a team are refused; an agent with a person is answered.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.dana
+  with: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    refused: true
+- party: t.dana
+  with: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    refused: true
+- party: t.analyst
+  with: t.finance
+  privilege: read
+  object: t.sales.orders
+  expected:
+    refused: true
+- party: t.analyst
+  with: t.dana
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []

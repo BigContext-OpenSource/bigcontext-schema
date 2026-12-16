@@ -1,0 +1,22 @@
+rule: A4
+about: A mask said of a category a column is of covers the column derived from that column.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.reports.mailing.email
+  expected:
+    open: false
+    code: masked
+    party: t.analyst
+    rests_on:
+    - s.4
+- party: t.analyst
+  privilege: read
+  object: t.reports.mailing
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []

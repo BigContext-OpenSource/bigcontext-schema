@@ -1,0 +1,50 @@
+rule: A4
+about: 'A table said to be part of a table, and a data set a table is said to contain, are placed nowhere: no grant passes, and the table stays among those nothing places.'
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.3
+- party: t.lee
+  privilege: read
+  object: t.raw_orders
+  expected:
+    open: false
+    code: no-grant
+    party: t.lee
+    rests_on:
+    - s.default
+- party: t.lee
+  privilege: read
+  object: t.archive
+  expected:
+    open: false
+    code: no-grant
+    party: t.lee
+    rests_on:
+    - s.default
+- party: t.analyst
+  privilege: read
+  object: t.raw_orders
+  expected:
+    open: false
+    code: may-be-inside
+    party: t.analyst
+    rests_on:
+    - s.4
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: no-grant
+    party: t.analyst
+    rests_on:
+    - s.default

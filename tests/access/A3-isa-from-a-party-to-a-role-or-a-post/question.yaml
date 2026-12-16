@@ -1,0 +1,32 @@
+rule: A3
+about: An agent that is a report reader, and a person who holds a post that is one, are reached by the role's grant.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.analyst
+    rests_on:
+    - s.4
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.4
+- party: t.dana
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: no-grant
+    party: t.dana
+    rests_on:
+    - s.default

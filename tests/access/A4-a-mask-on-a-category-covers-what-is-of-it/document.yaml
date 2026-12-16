@@ -1,0 +1,120 @@
+schema_version: 1.7.0
+source:
+  id: access-cases
+  title: Cases of the access reading
+  as_of: '2026-10-01'
+things:
+- id: t.acme
+  label: Acme
+  thing_type: organization
+- id: t.dana
+  label: Dana
+  thing_type: person
+- id: t.lee
+  label: Lee
+  thing_type: person
+- id: t.analyst
+  label: Analyst agent
+  thing_type: agent
+- id: t.finance
+  label: Finance
+  thing_type: team
+- id: t.analysts
+  label: Analysts
+  thing_type: access_group
+- id: t.warehouse
+  label: Warehouse
+  thing_type: system
+- id: t.sales
+  label: sales
+  thing_type: data_container
+- id: t.staging
+  label: staging
+  thing_type: data_container
+- id: t.sales.orders
+  label: orders
+  thing_type: table
+- id: t.sales.orders.amount
+  label: amount
+  thing_type: field
+- id: t.sales.customers
+  label: customers
+  thing_type: table
+- id: t.sales.customers.email
+  label: email
+  thing_type: field
+- id: t.sales.customers.city
+  label: city
+  thing_type: field
+- id: t.sql_runner
+  label: SQL runner
+  thing_type: tool
+- id: t.sales.customers.phone
+  label: phone
+  thing_type: field
+concepts:
+- id: c.report_reader
+  label: Report reader
+  concept_type: role
+- id: c.personal_data
+  label: Personal data
+  concept_type: category_value
+- id: c.contact_data
+  label: Contact data
+  concept_type: category_value
+statements:
+- id: s.base.1
+  predicate: PartOf
+  subject: t.sales
+  object: t.warehouse
+  stated_by:
+  - t.dana
+- id: s.base.2
+  predicate: PartOf
+  subject: t.staging
+  object: t.warehouse
+  stated_by:
+  - t.dana
+- id: s.base.3
+  predicate: PartOf
+  subject: t.sales.orders
+  object: t.sales
+  stated_by:
+  - t.dana
+- id: s.base.4
+  predicate: PartOf
+  subject: t.sales.customers
+  object: t.sales
+  stated_by:
+  - t.dana
+- id: s.base.5
+  predicate: MemberOf
+  subject: t.dana
+  object: t.finance
+  stated_by:
+  - t.dana
+- id: s.1
+  predicate: IsA
+  subject: t.sales.customers.email
+  object: c.personal_data
+  stated_by:
+  - t.dana
+- id: s.2
+  predicate: IsA
+  subject: t.sales.customers.phone
+  object: c.contact_data
+  stated_by:
+  - t.dana
+- id: s.3
+  predicate: IsA
+  subject: c.contact_data
+  object: c.personal_data
+  stated_by:
+  - t.dana
+- id: s.4
+  predicate: HasAccess
+  subject: t.analyst
+  object: c.personal_data
+  access: masked
+  stated_by:
+  - t.dana

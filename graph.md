@@ -127,6 +127,10 @@ an element: `reports_to_chain`, `units_of_member`, `members_of_unit`, `heads_of_
 `escalation_path`, `rules_that_apply`, `overrides`, `who_may_use`, `table_columns`, `joins_of_table`, `lineage`,
 `metric_depends_on`, `metrics_fed_by`, `drivers_of`, `in_category`, `same_as`.
 
+`who_may_use` returns the access facts said directly of the element: one row for each unconditional `HasAccess` in
+force that names it. It follows no team, no role, no data set and no denial (`none` gives no fact). Whether a party
+may read or use an element is the reading of `access.md` (added in 1.7), which reads the statements, not the facts.
+
 ## Questions on the record graph
 
 `queries/record/connections.rq` returns every link of every statement and procedure in force: an element one of its

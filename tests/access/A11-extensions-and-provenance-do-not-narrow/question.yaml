@@ -1,0 +1,14 @@
+rule: A11
+about: A grant with a field of the company's own, a note and the day it was decided is whole.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.analyst
+    rests_on:
+    - s.1

@@ -1,0 +1,30 @@
+rule: A5
+about: A reader that does not mask closes a masked column, and not its table or its other columns.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: masked
+    party: t.analyst
+    rests_on:
+    - s.1
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers.city
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []

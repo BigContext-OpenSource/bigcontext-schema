@@ -1,0 +1,48 @@
+rule: A4
+about: A mask said of a category covers each column that is of it, through any number of steps, and the category itself.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: masked
+    party: t.analyst
+    rests_on:
+    - s.4
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers.phone
+  expected:
+    open: false
+    code: masked
+    party: t.analyst
+    rests_on:
+    - s.4
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers.city
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: c.personal_data
+  expected:
+    open: false
+    code: masked
+    party: t.analyst
+    rests_on:
+    - s.4
+- party: t.lee
+  privilege: read
+  object: c.personal_data
+  expected:
+    open: true
+    code: shown
+    party: t.lee
+    rests_on: []

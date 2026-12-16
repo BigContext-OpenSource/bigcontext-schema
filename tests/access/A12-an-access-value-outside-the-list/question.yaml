@@ -1,0 +1,11 @@
+rule: A12
+about: An access statement with an access the schema does not list refuses the document, whoever asks about whatever.
+document_conforms: false
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.customers
+  expected:
+    refused: true

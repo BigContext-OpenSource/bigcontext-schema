@@ -1,0 +1,59 @@
+rule: A5
+about: 'An exclusive read and an exclusive use said of one system: the party the read reaches reads the tables inside and may not use the system, and the party the use reaches the other way round.'
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: others-only
+    party: t.analyst
+    rests_on:
+    - s.2
+- party: t.analyst
+  privilege: use
+  object: t.warehouse
+  expected:
+    open: true
+    code: granted
+    party: t.analyst
+    rests_on:
+    - s.3
+- party: t.dana
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.dana
+    rests_on:
+    - s.2
+- party: t.dana
+  privilege: use
+  object: t.warehouse
+  expected:
+    open: false
+    code: others-only
+    party: t.dana
+    rests_on:
+    - s.3
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: others-only
+    party: t.lee
+    rests_on:
+    - s.2
+- party: t.lee
+  privilege: use
+  object: t.warehouse
+  expected:
+    open: false
+    code: others-only
+    party: t.lee
+    rests_on:
+    - s.3

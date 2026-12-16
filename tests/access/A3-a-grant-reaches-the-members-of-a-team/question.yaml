@@ -1,0 +1,32 @@
+rule: A3
+about: A grant said of a team reaches its member and not a person outside it.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.dana
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.dana
+    rests_on:
+    - s.1
+- party: t.dana
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: true
+    code: granted
+    party: t.dana
+    rests_on:
+    - s.1
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: no-grant
+    party: t.lee
+    rests_on:
+    - s.default

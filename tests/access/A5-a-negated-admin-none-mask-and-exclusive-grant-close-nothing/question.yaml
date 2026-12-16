@@ -1,0 +1,37 @@
+rule: A5
+about: A negated admin, a negated none, a negated masked and a negated exclusive grant close nothing.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []

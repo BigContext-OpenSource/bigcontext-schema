@@ -3,6 +3,35 @@
 What changed in each version of BigContext Schema. Versions follow the rules in the README: patch, minor and major,
 with drafts (`0.9.x-draft`) before 1.0.
 
+## 1.7.0 (2026-12-16)
+
+A minor version: it adds one standard attribute, one annotation on the schema's element types and a reading of access
+statements, which is provisional. Every 1.6.0 document is valid and keeps its meaning and its graph facts. `HasAccess`,
+its `access` values and every statement field are as 1.6.0 gave them. The registry does not change.
+
+Reading access statements (provisional)
+- `access.md`, new: how `HasAccess` statements are read together, as rules A1 to A13. What is read (one document, the
+  organization's level of what a controlled channel wrote, and of it the statements in force on the day); the
+  question `may(privilege, object)` for a party, a day and the organization, and its verdict (open or closed, a code,
+  the party, the statements it rests on); whom a statement reaches; what it covers; what closes; what opens; what
+  wins; the default; a metric's figure (stated, with no case yet); acting with a person; conditions, rows and masks;
+  what cannot be told; the day. Each rule has one worked example.
+- `conformance.md`: "A conforming access reader", A1 to A13. The rules are provisional in 1.7: a later 1.x version may
+  change them, and this changelog will list each change.
+- `tests/access/`: 71 cases, each a document, the organization, the day and questions with the verdict expected or
+  `refused: true`. Every rule but A9 has a case.
+- StandardAttributeEnum: `access_default`, said of the organization, `open` or `closed`: whether reading a table, a
+  view, a column, a system, a data set or a data product is open when no access statement grants or restricts it.
+  With none, it is open. D2 from 1.7
+  (`conformance.md`): its value is `open` or `closed`, and its subject, when the document declares it, is an
+  organization. Cases: `tests/documents/valid/added-in-1-7/` and three under `tests/documents/invalid/`.
+- The annotation `access` on the values of ThingTypeEnum and ConceptTypeEnum says what the reading asks of each kind:
+  `data` (table, view, field), `holds_data` (system, data_container, data_product), `used` (tool, system), `figure`
+  (metric). `generated/bigcontext_links.json` carries it under `access`. The JSON Schema, the OWL and the SHACL shapes
+  do not change for it.
+- Guide: "Access statements". `graph.md` and `queries/who_may_use.rq` say that they give the direct access facts,
+  and that `access.md` is the reading.
+
 ## 1.6.0 (2026-12-15)
 
 A minor version: it adds five standard attributes, a field of HasProperty, a catalog of connection types and two

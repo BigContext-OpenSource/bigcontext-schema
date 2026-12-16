@@ -24454,7 +24454,8 @@
                 "connection_type",
                 "auth_method",
                 "credential_env",
-                "secret_store"
+                "secret_store",
+                "access_default"
             ],
             "title": "StandardAttributeEnum",
             "type": "string"
@@ -28959,6 +28960,6 @@
     ],
     "title": "bigcontext_schema",
     "type": "object",
-    "version": "1.6.0"
+    "version": "1.7.0"
 }
 

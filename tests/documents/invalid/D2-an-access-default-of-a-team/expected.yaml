@@ -1,0 +1,4 @@
+conforms: false
+breaks: D2
+reference_checker_says:
+- 'Statement s.C.1 (HasProperty) gives access_default of t.acme, which is not an organization: it says whether reading an organization''s data is open or closed where no access statement grants or limits it.'

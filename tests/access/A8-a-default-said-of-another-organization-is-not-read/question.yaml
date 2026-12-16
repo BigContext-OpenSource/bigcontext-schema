@@ -1,0 +1,13 @@
+rule: A8
+about: An access_default closed said of another organization changes nothing.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []

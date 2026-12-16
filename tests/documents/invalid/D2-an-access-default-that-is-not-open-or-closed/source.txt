@@ -1,0 +1,1 @@
+At Acme, reading data is closed unless a grant opens it.

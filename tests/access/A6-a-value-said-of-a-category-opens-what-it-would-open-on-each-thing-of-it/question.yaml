@@ -1,0 +1,49 @@
+rule: A6
+about: Under the closed default, granted said of a category opens reading the column that is of it, and use said of a category opens using the tool that is of it.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.3
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.city
+  expected:
+    open: false
+    code: no-grant
+    party: t.lee
+    rests_on:
+    - s.default
+- party: t.lee
+  privilege: use
+  object: t.sql_runner
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.4
+- party: t.dana
+  privilege: use
+  object: t.sql_runner
+  expected:
+    open: false
+    code: no-grant
+    party: t.dana
+    rests_on: []
+- party: t.dana
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: no-grant
+    party: t.dana
+    rests_on:
+    - s.default

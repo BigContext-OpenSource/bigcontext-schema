@@ -1,0 +1,32 @@
+rule: A7
+about: Denied before others-only before masked before narrowed; of two statements with the code given, the one whose id sorts first.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.2
+- party: t.lee
+  privilege: read
+  object: t.staging
+  expected:
+    open: false
+    code: others-only
+    party: t.lee
+    rests_on:
+    - s.4
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: masked
+    party: t.lee
+    rests_on:
+    - s.6

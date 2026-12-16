@@ -1,0 +1,11 @@
+rule: A12
+about: A placement whose negated is a word refuses the document.
+document_conforms: false
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.customers
+  expected:
+    refused: true

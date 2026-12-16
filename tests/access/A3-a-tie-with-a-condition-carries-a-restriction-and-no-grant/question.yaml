@@ -1,0 +1,41 @@
+rule: A3
+about: A membership with a condition does not bring the team's grant, and brings the team's mask.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: no-grant
+    party: t.lee
+    rests_on:
+    - s.default
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: masked
+    party: t.lee
+    rests_on:
+    - s.3
+- party: t.dana
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.dana
+    rests_on:
+    - s.2
+- party: t.dana
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: masked
+    party: t.dana
+    rests_on:
+    - s.3

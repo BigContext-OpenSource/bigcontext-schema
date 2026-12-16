@@ -1,0 +1,21 @@
+rule: A2
+about: An id the document does not declare is closed, whatever is said of it.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.returns
+  expected:
+    open: false
+    code: not-described
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: use
+  object: t.sales.returns
+  expected:
+    open: false
+    code: not-described
+    party: t.analyst
+    rests_on: []

@@ -1,0 +1,22 @@
+rule: A8
+about: A denial said of a document closes reading it for the party it reaches.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.returns_policy
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.1
+- party: t.lee
+  privilege: read
+  object: t.returns_policy
+  expected:
+    open: true
+    code: shown
+    party: t.lee
+    rests_on: []

@@ -1,0 +1,10 @@
+rule: A12
+about: Two statements that each name the other in supersedes refuse the document.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.customers
+  expected:
+    refused: true

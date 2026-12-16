@@ -1,0 +1,4 @@
+conforms: false
+breaks: D2
+reference_checker_says:
+- Statement s.C.1 (HasProperty) gives access_default 'restricted', which is not open or closed.

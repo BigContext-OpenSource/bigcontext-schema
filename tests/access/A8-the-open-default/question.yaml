@@ -1,0 +1,77 @@
+rule: A8
+about: 'With no access statement: reading a table or a column is open, using is closed, reading any other kind is open.'
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: use
+  object: t.sql_runner
+  expected:
+    open: false
+    code: no-grant
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: use
+  object: t.warehouse
+  expected:
+    open: false
+    code: no-grant
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: t.sales
+  expected:
+    open: true
+    code: shown
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: t.warehouse
+  expected:
+    open: true
+    code: shown
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: c.personal_data
+  expected:
+    open: true
+    code: shown
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: s.base.1
+  expected:
+    open: true
+    code: shown
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: t.dana
+  expected:
+    open: true
+    code: shown
+    party: t.analyst
+    rests_on: []

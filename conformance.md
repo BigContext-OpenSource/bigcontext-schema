@@ -6,7 +6,9 @@ capitals.
 Three kinds of thing can conform to BigContext Schema: a **document**; a **producer**, which writes documents from a
 text (a person, a program or an AI model); and a **graph builder**, which turns documents into a knowledge graph and
 answers questions over it. Each rule has a name (D1, P2, G3) that the cases in `tests/` point to, so any
-implementation can check itself against the same cases. The reference tools (coming soon) pass all of them.
+implementation can check itself against the same cases. The reference tools (coming soon) pass all of them. A
+repository of documents can conform too (R1 to R10), and from 1.7 so can an **access reader**, which says who may
+read or use what (A1 to A13, provisional).
 
 ## A conforming document
 
@@ -44,7 +46,8 @@ A document conforms to a version of BigContext Schema, the one its `schema_versi
   connection type allows; each setting is one its connection type, one of the type's auth methods or a secret store
   takes (any setting, for a type that lists none), with a value the type's `values` allow; each `credential_ref`
   matches the `ref_pattern` of its `secret_store`; and each `credential_env` matches the catalog's
-  `environment_variable.name_pattern`.
+  `environment_variable.name_pattern`. From 1.7: a HasProperty with `access_default` gives `open` or `closed`, and
+  its subject, when the document declares it, is an organization.
 - **D3** Every id of a thing, concept, statement, procedure and step is used once in the document.
 - **D4** Every reference names something the document declares, an id listed in `external` (declared by another
   section of the same source), or `prefix:id` with a prefix declared in `linked_sources`. A reference in
@@ -301,6 +304,67 @@ with one key and the same `valid_from`; a team's rule about the action of an org
 what its kind's `complete_with` lists, or whose thing lacks a link its kind's `links` lists, looked for among the
 statements of the file's view.
 
+## A conforming access reader
+
+Added in 1.7, and provisional: a later 1.x version may change these rules, and the changelog will list each change.
+An access reader answers whether a party may read or use an object, from the access statements of one document.
+`access.md` gives each rule in full under the heading named here, with an example. A reader conforms when:
+
+- **A1** It reads one document, the organization's level of what a controlled channel wrote, and of it only the
+  statements of ten types in force on the day, `negated` aside; one of them in force, negated or not, replaces what
+  it names in `supersedes`, and one that names itself replaces nothing by that ("A1 What is read").
+- **A2** For a party, a day and the organization, it gives each question `may(privilege, object)` one verdict: open
+  or closed, one of the eleven codes, the party the code is about and the statements it rests on. It refuses when
+  it is given no organization ("A2 The question").
+- **A3** A grant reaches a party through whole ties only, a restriction through any tie in force; a restriction said
+  of a subject the document does not hold, or of something that is no party and no role, reaches every party, and a
+  grant said of one reaches none; a party that any tie puts in another organization and no whole ties put in this
+  one is outside it, and is not reached by its grants; a party the document does not hold is reached by every
+  restriction and by no grant ("A3 Whom a statement reaches").
+- **A4** A statement covers its object, the data placed inside it and what is of the category it names; a placement
+  runs downward by kind (a table in a system, a data set or a data product; a data set in a system or a data set; a
+  column in a table), and a `PartOf` or a `Contains` any other way places nothing; a `none` or a `masked` said of a
+  column or of its category follows column lineage, and a restriction on a concept covers what implements it; a
+  grant follows neither, and a grant to use covers its object alone ("A4 What a statement covers").
+- **A5** A `none`, a `masked`, a negated `read`, `granted` or `use`, and a grant that is not whole close what the
+  table gives; the exclusive grants on one object are one set, which closes each privilege for the parties that no
+  grant of the set that opens it reaches; a negated `admin`, `none`, `masked` or exclusive grant closes nothing ("A5
+  What closes").
+- **A6** A whole grant opens reading, using or both by its value and by what it is said of; said of a category, it
+  opens on each thing of the category what it would open said of that thing; nothing said of a system opens reading
+  what is inside it but `read` and `admin` ("A6 What opens").
+- **A7** A restriction wins over a grant, and of several restrictions the code given is the first of `denied`,
+  `others-only`, `masked`, `narrowed`, `may-be-inside` ("A7 What wins").
+- **A8** With no grant and no restriction, reading a table, a view, a column, a system, a data set or a data
+  product is open, or closed when the organization's `access_default` is `closed`; using is closed; reading any other
+  kind is open; an object the document does not hold is closed ("A8 The default").
+- **A9** A metric's figure is open with a grant on the metric and no restriction on it, whatever restricts what its
+  definition reads. Stated in 1.7, with no case: until it has one, a metric with no grant is closed,
+  `inputs-not-asked` ("A9 A metric's figure").
+- **A10** For an agent acting with a person, the answer is open when it is open for each, and closed with the
+  verdict of the one it is closed for, the person's when both are; any other pair of types is refused ("A10 Acting
+  with a person").
+- **A11** A reader that does not apply a statement's condition, scope, period or row filters closes what a grant
+  with one covers (`narrowed`), and takes no grant through a tie or a placement with one; a reader that does not mask
+  closes a masked column ("A11 Conditions, rows and masks").
+- **A12** It refuses a document with two elements or two statements of one id; with a type or a `predicate` outside
+  the schema's lists; with a statement it reads whose `negated`, `exclusive`, `currently`, `decision_status`,
+  `certainty`, dates or `supersedes` cannot be told, or that supersedes itself through others; with an access
+  statement whose `access`, `subject` or `object` cannot be told; or with a default of the organization that is not
+  `open` or `closed`. A `none`, a `masked`, a negated `read`, `granted` or `use`, or an exclusive set, said of what
+  holds data and has none inside, closes the tables and views nothing places, and their columns. A restriction that
+  covers nothing read, used or shown refuses nothing ("A12 What cannot be told").
+- **A13** It is given the day, a date with no time zone, and refuses without one ("A13 The day").
+
+A check of a repository may say what the reading cannot use. For a repository that follows 1.7 or later, the
+reference check reports two problems in the organization's files, which are its own and break none of R1 to R10: a
+restriction that covers nothing read, used or shown (A12), and an `access_default` said of an organization other than
+the manifest's (A8). It gives six notes: a `use` or a `granted` that opens nothing on anything it covers (A6); an
+access statement said of something that is no party and no role; a restriction on a concept that nothing is of and
+nothing implements; a restriction said of a team, a unit or an access group with no member stated; a `none` or a
+`masked` on a column whose table another table is derived from, with no column of that table derived from it; and an
+access statement or an `access_default` in a team's file, which is not read (A1).
+
 ## The cases
 
 `tests/` holds the cases (see `tests/README.md`). Each invalid document breaks exactly one rule, the one at the start
@@ -319,3 +383,9 @@ these right; one that does not check it still conforms.
 `examples/context-repository/` and an `expected.yaml` with `breaks:` the rule. The example with those files in place
 (and the ones under `removes:` taken out) is a repository that breaks that rule. An implementation that checks
 repositories gets these right; one that does not check them still conforms.
+
+`tests/access/` holds the access cases: for each of A1 to A8 and A10 to A13, and for each reading the rules were
+written to settle, a document, the organization, the day and questions, each with the verdict expected or
+`refused: true`. A reader conforms when its verdict for each question has the same `open`, `code` and `party`, and
+rests on the same statements. A9 has no case in 1.7. An implementation that reads no access still conforms as a
+checker, a producer or a graph builder.

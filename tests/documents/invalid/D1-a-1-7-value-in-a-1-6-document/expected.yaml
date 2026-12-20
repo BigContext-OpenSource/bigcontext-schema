@@ -1,0 +1,4 @@
+conforms: false
+breaks: D1
+reference_checker_says:
+- Statement s.C.3 (Contains) uses 'current_date' in 'data_role', a value from 1.7; this document follows 1.6.0.

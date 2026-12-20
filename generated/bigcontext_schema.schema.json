@@ -5115,7 +5115,8 @@
                 "label",
                 "dimension",
                 "time_dimension",
-                "measure"
+                "measure",
+                "current_date"
             ],
             "title": "DataRoleEnum",
             "type": "string"
@@ -19702,7 +19703,7 @@
             },
             "properties": {
                 "calendar": {
-                    "description": "The calendar last and previous count in when it is not the ordinary one (a fiscal calendar, a concept of type calendar). Added in 1.3.",
+                    "description": "The calendar last and previous count in when it is not the ordinary one (a fiscal calendar, a concept of type calendar). From 1.7, a start or end given as a year or a month ('2026', '2026-03') names that year or month of this calendar when the calendar is not the ordinary one. Added in 1.3.",
                     "type": [
                         "string",
                         "null"
@@ -28959,6 +28960,6 @@
     ],
     "title": "bigcontext_schema",
     "type": "object",
-    "version": "1.6.0"
+    "version": "1.7.0"
 }
 

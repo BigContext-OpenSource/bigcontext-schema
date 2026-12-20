@@ -1,0 +1,4 @@
+conforms: false
+breaks: D2
+reference_checker_says:
+- Statement s.C.4 (Caveat) has a period with a calendar but neither last nor previous, which it counts in, nor a start or end written as a year or a month, which it names.

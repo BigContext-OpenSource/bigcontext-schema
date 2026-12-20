@@ -4,7 +4,7 @@
 responsibilities. People, software and AI agents all read it the same way, and every statement points back to the
 exact words it came from.**
 
-Status: version 1.6.0; version 1.6 adds a system's connection: whether it holds data or context, how it is reached, its settings, how it is signed in to and where its secret is kept, from a catalog of connection types (see `CHANGELOG.md`). Licence: Apache 2.0, free for anyone
+Status: version 1.7.0; version 1.7 adds the field of a table that holds the organization's own current date (`data_role: current_date`), and reads a year or a month given with a period's calendar as that calendar's (see `CHANGELOG.md`). Licence: Apache 2.0, free for anyone
 to use and build on.
 
 ---
@@ -238,7 +238,7 @@ Permanent address: `https://w3id.org/bigcontext-schema`.
 
 ## Citing
 
-Big Context & Company (2026). *BigContext Schema*, version 1.6.0. https://w3id.org/bigcontext-schema
+Big Context & Company (2026). *BigContext Schema*, version 1.7.0. https://w3id.org/bigcontext-schema
 
 `CITATION.cff` gives the same in a form citation tools read.
 

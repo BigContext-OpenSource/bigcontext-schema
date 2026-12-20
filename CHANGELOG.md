@@ -3,6 +3,26 @@
 What changed in each version of BigContext Schema. Versions follow the rules in the README: patch, minor and major,
 with drafts (`0.9.x-draft`) before 1.0.
 
+## 1.7.0 (2026-12-19)
+
+A minor version: it adds one allowed value, and lets a period on a calendar name a year or a month of it. Every 1.6.0
+document is valid and keeps its meaning.
+
+Schema
+- DataRoleEnum: `current_date`, on a `Contains`: the field of a table that holds the organization's own current date,
+  the day its data counts as today (a calendar table's column the data platform refreshes each day). A table carries at
+  most one such field. A reader of relative periods (`last`, `previous`) counts from it when the calendar that table
+  implements is used. A document of 1.6 or earlier that uses it is refused, as for every addition. Cases:
+  `tests/documents/valid/added-in-1-7/` and `tests/documents/invalid/D1-a-1-7-value-in-a-1-6-document/`.
+- `Period.calendar`: from 1.7, a `start` or `end` given as a year or a month ('2026', '2026-03') names that year or
+  month of this calendar when the calendar is not the ordinary one. A 1.6 document's period is read as before.
+- D2 (`conformance.md`): from 1.7, a period with `calendar` and no `time_grain` may give a `start` or `end` written as a
+  year or a month in place of `last` or `previous`. Every other period with `calendar` or `time_grain` still gives
+  `last` or `previous`; a 1.6 document is judged as before. Case: `tests/documents/invalid/D2-a-day-on-a-calendar/`.
+
+Guide
+- `Contains` names `current_date`; a period's `start` or `end` with `calendar` ("fiscal 2026").
+
 ## 1.6.0 (2026-12-15)
 
 A minor version: it adds five standard attributes, a field of HasProperty, a catalog of connection types and two

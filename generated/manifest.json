@@ -1,6 +1,6 @@
 {
   "sources": {
-    "bigcontext_schema.yaml": "cc7f128ac119f07b592e80583aa30af5d159bd05de7ce4a6734698f1fc3cfcab",
+    "bigcontext_schema.yaml": "0cdf49b363b6a2a59e3c4e812f5b66760d42253cd7cc3ab905284068c99837e8",
     "bigcontext_facts.yaml": "f11d402e515139e1e785e29b97bfa8fb734aafedb6a299e72d9ce34731f5182e",
     "bigcontext_link_roles.yaml": "ea41e374bba5752b3f17c68cded8cdbecddb3c15000e5d066d7881ea810436ad",
     "bigcontext_connection_types.yaml": "647119e18571a3fb9efb4251485cb0005a012e35dd50938581a487d4ba218b1c"
@@ -8,11 +8,11 @@
   "generator": "linkml",
   "linkml_version": "1.12.1",
   "outputs": {
-    "generated/bigcontext_schema.schema.json": "87efe718c612f955b2e358677cf2f9febd396aa41219c1d84c5a23873c505460",
-    "generated/bigcontext_schema.owl.ttl": "ffa427a8771b2b0617057776ba2e2b3168e1f193d7fc494a9067738c05b2be67",
+    "generated/bigcontext_schema.schema.json": "9dece57891cc4754258d3a17eb07f3712e06d668f01fbd90120a9ce98d3b3dbb",
+    "generated/bigcontext_schema.owl.ttl": "bfd60847d7390c0279d6e305a9bc10237fb36a24e8f152f34fa74daf0ff5b4f2",
     "generated/bigcontext_schema.context.jsonld": "61b93d367bd4a772014c66c5b667bbbcc63de8a000388c242aa40e43a7ffd3dc",
-    "generated/bigcontext_schema.shacl.ttl": "586bead8d8ab5c141284074e8ac0ec9b9068aada5792f6277054051c7d473c7a",
+    "generated/bigcontext_schema.shacl.ttl": "382b7a4d45a981fe12344df40e8ed2d3d643c3885b68481adf300939aed190bf",
     "generated/bigcontext_facts.owl.ttl": "05d9808ff56e9188be56e8c891e738117547432ed554ae3cbe9742a8c3a9f219",
-    "generated/bigcontext_links.json": "b44f41356a9fa2d087b09bc204bf2dcd8772ac9eaf388b7a8276233c58ab746f"
+    "generated/bigcontext_links.json": "a4e9f5abfc794e3a63fe17cfb35a6a1206cb897795056a917b21afe77d3b6e1a"
   }
 }

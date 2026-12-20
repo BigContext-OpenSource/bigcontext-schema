@@ -20,6 +20,7 @@
   },
   "values": {
    "ConceptTypeEnum.event": "1.3",
+   "DataRoleEnum.current_date": "1.7",
    "ImportanceEnum.minor": "1.3",
    "StandardAttributeEnum.auth_method": "1.6",
    "StandardAttributeEnum.connection_type": "1.6",
@@ -4787,7 +4788,7 @@
   "works_with": "The party another coordinates or works closely with.",
   "written_by": "The job that writes a table, view or data container."
  },
- "schema_version": "1.6.0",
+ "schema_version": "1.7.0",
  "several_values": [
   "system_role"
  ],

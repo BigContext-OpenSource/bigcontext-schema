@@ -276,6 +276,9 @@ Mapping and data
 - `Contains`: a table holds a field, concept or entity, as a key | attribute | label | dimension | time_dimension
   | measure, with `time_grain` for a time dimension. Use it for "the table includes X, Y, Z". Do not add a statement just because a field id names its table.
   `partition: true` on the column that splits a table into partitions ("events is partitioned by event_date").
+  From 1.7, `current_date` is the data role of the one column of a table that holds the organization's own current date
+  ("the calendar table's CURRENT_DATE column holds today's date"); `last` and `previous` on the calendar that table
+  implements count from it.
 - `HasGrain`: what one row stands for (`text`, `members` when named). `IdentifiedBy`: a unique key; `primary: false`
   for another key that also identifies it (email beside customer_id), and `stable: false` when the key can change.
 - `Covers`: which platforms, populations or places a table or system covers (`members`, `complete` for "only"),
@@ -618,7 +621,10 @@ stretch of data or business time it is about: the days data is missing ("order d
 `{last: 3, time_grain: day}`, "this month" `{last: 1, time_grain: month}`, "year to date" `{last: 1, time_grain:
 year}`) or `previous` (that many whole grains just before the current one: "last month" is `{previous: 1,
 time_grain: month}`), with `calendar` for a fiscal one; they count from the statement's `as_of`, else the source's,
-else the day the statement is applied, and a rolling window is days ("the last 90 days"). A metric's own trailing
+else, from 1.7, the day in the `current_date` field of a table that implements the calendar, else the day the statement
+is applied, and a rolling window is days ("the last 90 days"). From 1.7, with `calendar`
+a `start` or `end` given as a year or a month names that year or month of the calendar ("fiscal 2026":
+`{start: '2026', end: '2026', calendar: c.fiscal_calendar}`). A metric's own trailing
 window stays a value with `value_role: window`. Figures that may still change are a `Caveat` with the `period` they
 cover. A caveat about early June still holds in July. `as_of` says when what it describes was
 observed (a snapshot; a statement true as of a different date than the source's carries its own). `recorded_on` says when the fact or figure was recorded or restated ("Q1 sales were restated on 10 May":

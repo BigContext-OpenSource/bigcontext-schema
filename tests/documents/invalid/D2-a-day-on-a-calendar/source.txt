@@ -1,0 +1,3 @@
+The calendar table holds our fiscal calendar, one row per day.
+Its CURRENT_DATE column holds the day our data counts as today, and the data platform refreshes it each morning.
+Sales for fiscal 2026 may still change.

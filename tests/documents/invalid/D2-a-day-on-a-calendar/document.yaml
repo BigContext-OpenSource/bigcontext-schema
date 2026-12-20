@@ -1,0 +1,55 @@
+source:
+  id: added-in-1-7
+  title: What BigContext Schema 1.7 adds
+things:
+- id: t.shop.calendar
+  label: calendar
+  thing_type: table
+  evidence:
+  - quote: The calendar table
+- id: t.shop.calendar.current_date
+  label: CURRENT_DATE
+  thing_type: field
+  evidence:
+  - quote: Its CURRENT_DATE column
+concepts:
+- id: c.fiscal_calendar
+  label: fiscal calendar
+  concept_type: calendar
+  evidence:
+  - quote: our fiscal calendar
+- id: c.sales
+  label: Sales
+  concept_type: metric
+  evidence:
+  - quote: Sales
+statements:
+- id: s.C.1
+  predicate: ImplementedBy
+  subject: c.fiscal_calendar
+  object: t.shop.calendar
+  evidence:
+  - quote: The calendar table holds our fiscal calendar
+- id: s.C.2
+  predicate: HasGrain
+  subject: t.shop.calendar
+  text: one row per day
+  evidence:
+  - quote: one row per day.
+- id: s.C.3
+  predicate: Contains
+  subject: t.shop.calendar
+  object: t.shop.calendar.current_date
+  data_role: current_date
+  evidence:
+  - quote: Its CURRENT_DATE column holds the day our data counts as today, and the data platform refreshes it each morning.
+- id: s.C.4
+  predicate: Caveat
+  subject: c.sales
+  text: may still change
+  period:
+    start: '2026-02-01'
+    calendar: c.fiscal_calendar
+  evidence:
+  - quote: Sales for fiscal 2026 may still change.
+schema_version: 1.7.0

@@ -30,7 +30,8 @@ A document conforms to a version of BigContext Schema, the one its `schema_versi
   gives `subject` or `members`. From 1.3: a key pair marked `nearest` is in a JoinsTo, is the only one there, has a
   comparator that orders (more_than, at_least, less_than, at_most), and the join's other pairs are equal; a
   RecordMatch's key pairs are equal; a period with `last` or `previous` gives `time_grain`, and one with `time_grain`
-  or `calendar` gives `last` or `previous`; a HasProperty with `week_pattern` gives 4-4-5, 4-5-4 or 5-4-4, with
+  or `calendar` gives `last` or `previous` (from 1.7, one with `calendar` and no `time_grain` may give instead a `start`
+  or `end` written as a year or a month, which names that year or month of the calendar); a HasProperty with `week_pattern` gives 4-4-5, 4-5-4 or 5-4-4, with
   `day_start` an HH:MM time, with `week_start` a day of the week in English; an ImplementedBy with `filters` names a
   table or view as its object, when the document declares it. From 1.4: a HasProperty with `nullable` or `idempotent`
   gives true or false. From 1.6 (`bigcontext_connection_types.yaml`, the catalog): a HasProperty gives `setting` or

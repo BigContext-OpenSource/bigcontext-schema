@@ -1,0 +1,39 @@
+rule: A9
+about: A metric computed from a column of a closed table is closed, and so is a metric computed from that metric; one whose definition names no data stays open.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: c.revenue
+  expected:
+    open: false
+    code: inputs-closed
+    party: t.lee
+    rests_on:
+    - s.1
+- party: t.lee
+  privilege: read
+  object: c.average_order
+  expected:
+    open: false
+    code: inputs-closed
+    party: t.lee
+    rests_on:
+    - s.2
+- party: t.lee
+  privilege: read
+  object: c.mood
+  expected:
+    open: true
+    code: shown
+    party: t.lee
+    rests_on: []
+- party: t.dana
+  privilege: read
+  object: c.average_order
+  expected:
+    open: true
+    code: shown
+    party: t.dana
+    rests_on: []

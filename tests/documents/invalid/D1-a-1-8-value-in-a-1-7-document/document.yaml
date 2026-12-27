@@ -1,0 +1,19 @@
+source:
+  id: added-in-1-8
+  title: What BigContext Schema 1.8 adds
+things:
+- id: t.acme
+  label: Acme
+  thing_type: organization
+  evidence:
+  - quote: Acme
+statements:
+- id: s.C.1
+  predicate: HasProperty
+  subject: t.acme
+  standard_attribute: access_default
+  property_value:
+    value: closed
+  evidence:
+  - quote: At Acme, reading data is closed unless a grant opens it.
+schema_version: 1.7.0

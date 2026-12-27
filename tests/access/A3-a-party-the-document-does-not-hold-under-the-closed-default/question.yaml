@@ -1,0 +1,23 @@
+rule: A3
+about: 'Under the closed default, a party the document does not hold reads nothing: the organization''s grant does not reach it.'
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.visitor
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: no-grant
+    party: t.visitor
+    rests_on:
+    - s.default
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.1

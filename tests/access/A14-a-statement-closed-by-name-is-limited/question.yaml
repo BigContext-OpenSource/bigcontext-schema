@@ -1,0 +1,39 @@
+rule: A14
+about: 'A denial said of a caveat closes the caveat to one person: it is left out for them, and it is limited, so an answer that used it is not handed on unasked.'
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: s.1
+  expected:
+    open: false
+    code: denied
+    party: t.lee
+    rests_on:
+    - s.2
+- party: t.dana
+  privilege: read
+  object: s.1
+  expected:
+    open: true
+    code: shown
+    party: t.dana
+    rests_on: []
+shown:
+- party: t.lee
+  closed: {}
+  statements:
+  - s.1
+  - s.2
+  limited:
+  - s.1
+  - s.2
+  rules: {}
+- party: t.dana
+  closed: {}
+  statements: []
+  limited:
+  - s.1
+  - s.2
+  rules: {}

@@ -1,0 +1,23 @@
+rule: A9
+about: A proposed definition and one that ended name a closed table; the metric is read by the definition in force, which names an open one.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: c.revenue
+  expected:
+    open: true
+    code: shown
+    party: t.lee
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: c.revenue
+  day: '2026-08-15'
+  expected:
+    open: false
+    code: inputs-closed
+    party: t.lee
+    rests_on:
+    - s.1

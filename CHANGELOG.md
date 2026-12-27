@@ -3,6 +3,40 @@
 What changed in each version of BigContext Schema. Versions follow the rules in the README: patch, minor and major,
 with drafts (`0.9.x-draft`) before 1.0.
 
+## 1.8.0 (2026-12-23)
+
+A minor version: it adds one standard attribute, one annotation on the schema's element types and a reading of access
+statements, which is provisional. Every 1.7.0 document is valid and keeps its meaning and its graph facts. `HasAccess`,
+its `access` values and every statement field are as 1.7.0 gave them. The registry does not change.
+
+Reading access statements (provisional)
+- `access.md`, new: how `HasAccess` statements are read together, as rules A1 to A14. What is read (one document, the
+  organization's level of what a controlled channel wrote, and of it the statements in force on the day); the
+  question `may(privilege, object)` for a party, a day and the organization, and its verdict (open or closed, a code,
+  the party, the statements it rests on); whom a statement reaches; what it covers; what closes; what opens; what
+  wins; the default; a metric's figure; acting with a person; conditions, rows and masks; what cannot be told; the day;
+  what is shown. Each rule has one worked example.
+- A metric, a dimension or a segment is closed with what it is computed from (A9), through any number of steps: what its
+  definition's fields name, the data of a concept it computes over, and the tables and columns its `expression` names. A grant on
+  the metric itself opens its figure without its data. A restriction on a metric leaves its tables as they are.
+- What is left out of a document for a party (A14): what is closed, each statement and procedure that names something
+  left out, and what follows from them; and which elements, statements and procedures are limited for somebody.
+- `conformance.md`: "A conforming access reader", A1 to A14. The rules are provisional in 1.8: a later 1.x version may
+  change them, and this changelog will list each change.
+- `tests/access/`: 92 cases, each a document, the organization, the day and questions with the verdict expected or
+  `refused: true`, and for A14 what is left out. Every rule has a case.
+- StandardAttributeEnum: `access_default`, said of the organization, `open` or `closed`: whether reading a table, a
+  view, a column, a system, a data set or a data product is open when no access statement grants or restricts it.
+  With none, it is open. D2 from 1.8
+  (`conformance.md`): its value is `open` or `closed`, and its subject, when the document declares it, is an
+  organization. Cases: `tests/documents/valid/added-in-1-8/` and three under `tests/documents/invalid/`.
+- The annotation `access` on the values of ThingTypeEnum and ConceptTypeEnum says what the reading asks of each kind:
+  `data` (table, view, field), `holds_data` (system, data_container, data_product), `used` (tool, system), `figure`
+  (metric), `computed` (dimension, segment). `generated/bigcontext_links.json` carries it under `access`. The JSON Schema, the OWL and the SHACL shapes
+  do not change for it.
+- Guide: "Access statements", with how a tag limits access: only these, or everyone except these. `graph.md` and `queries/who_may_use.rq` say that they give the direct access facts,
+  and that `access.md` is the reading.
+
 ## 1.7.0 (2026-12-19)
 
 A minor version: it adds one allowed value, and lets a period on a calendar name a year or a month of it. Every 1.6.0

@@ -4,7 +4,7 @@
 responsibilities. People, software and AI agents all read it the same way, and every statement points back to the
 exact words it came from.**
 
-Status: version 1.7.0; version 1.7 adds the field of a table that holds the organization's own current date (`data_role: current_date`), and reads a year or a month given with a period's calendar as that calendar's (see `CHANGELOG.md`). Licence: Apache 2.0, free for anyone
+Status: version 1.8.0; version 1.8 adds one reading of access statements: whom a `HasAccess` reaches, what it covers, what wins, the default and what a person may be shown, so that every reader gives the same answer to who may see, read or use what (`access.md`, provisional; see `CHANGELOG.md`). Licence: Apache 2.0, free for anyone
 to use and build on.
 
 ---
@@ -165,6 +165,7 @@ converters to dbt, OSI and ODRL.
 | `bigcontext_schema.yaml` | The schema, written in [LinkML](https://linkml.io). The single source of truth |
 | `guide.md` | How to express a text in the schema, for people and AI models alike |
 | `graph.md` | How documents become a knowledge graph, and which statements count as in force on a date |
+| `access.md` | How access statements are read together (added in 1.8, provisional): whom one reaches, what it covers, what wins, the default, the verdict for a party, a day and an object, and what a party is shown |
 | `conformance.md`, `tests/` | What a conforming document, producer and graph builder must do, the compilable profile (the one form of each meaning a compiler reads, added in 1.4), and the cases that check them |
 | `CHANGELOG.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` | What changed in each version; who decides changes and how; how to contribute; how everyone taking part behaves |
 | `bigcontext_facts.yaml` | The vocabulary of the graph's facts (reports to, owns, escalates to, same as) |
@@ -238,7 +239,7 @@ Permanent address: `https://w3id.org/bigcontext-schema`.
 
 ## Citing
 
-Big Context & Company (2026). *BigContext Schema*, version 1.7.0. https://w3id.org/bigcontext-schema
+Big Context & Company (2026). *BigContext Schema*, version 1.8.0. https://w3id.org/bigcontext-schema
 
 `CITATION.cff` gives the same in a form citation tools read.
 

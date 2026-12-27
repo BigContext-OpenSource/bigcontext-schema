@@ -1,0 +1,31 @@
+rule: A5
+about: A none closes using a tool, beside a grant to use it, and reading a table.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: use
+  object: t.sql_runner
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.1
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.3
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []

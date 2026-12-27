@@ -1,0 +1,41 @@
+rule: A4
+about: 'A grant on a column opens that column: not its table, not a column derived from it, and a grant on a concept opens no column that implements it.'
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.4
+- party: t.lee
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: false
+    code: no-grant
+    party: t.lee
+    rests_on:
+    - s.default
+- party: t.lee
+  privilege: read
+  object: t.reports.mailing.email
+  expected:
+    open: false
+    code: no-grant
+    party: t.lee
+    rests_on:
+    - s.default
+- party: t.dana
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: no-grant
+    party: t.dana
+    rests_on:
+    - s.default

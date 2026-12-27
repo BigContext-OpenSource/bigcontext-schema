@@ -1,0 +1,41 @@
+rule: A3
+about: 'A person of another organization with a conditional membership of this one is outside it: its grant and its exclusive grant do not reach that person, its mask does.'
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.pat
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: no-grant
+    party: t.pat
+    rests_on:
+    - s.default
+- party: t.pat
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: masked
+    party: t.pat
+    rests_on:
+    - s.4
+- party: t.pat
+  privilege: use
+  object: t.sql_runner
+  expected:
+    open: false
+    code: others-only
+    party: t.pat
+    rests_on:
+    - s.5
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.3

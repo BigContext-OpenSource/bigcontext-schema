@@ -1,0 +1,66 @@
+rule: A5
+about: A negated read closes reading; a negated granted closes reading and using; a negated use closes using, and reading when it is said of a table.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.1
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: false
+    code: denied
+    party: t.lee
+    rests_on:
+    - s.2
+- party: t.dana
+  privilege: use
+  object: t.sql_runner
+  expected:
+    open: false
+    code: denied
+    party: t.dana
+    rests_on:
+    - s.3
+- party: t.lee
+  privilege: use
+  object: t.sql_runner
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.5
+- party: t.dana
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: false
+    code: denied
+    party: t.dana
+    rests_on:
+    - s.4
+- party: t.dana
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.dana
+    rests_on: []

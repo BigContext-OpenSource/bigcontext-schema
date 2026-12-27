@@ -1,0 +1,59 @@
+rule: A3
+about: A person of another organization is not reached by a grant or an exclusive grant said of the organization, and is reached by its mask.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.2
+- party: t.pat
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: no-grant
+    party: t.pat
+    rests_on:
+    - s.default
+- party: t.pat
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: masked
+    party: t.pat
+    rests_on:
+    - s.3
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: masked
+    party: t.lee
+    rests_on:
+    - s.3
+- party: t.lee
+  privilege: use
+  object: t.sql_runner
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.4
+- party: t.pat
+  privilege: use
+  object: t.sql_runner
+  expected:
+    open: false
+    code: others-only
+    party: t.pat
+    rests_on:
+    - s.4

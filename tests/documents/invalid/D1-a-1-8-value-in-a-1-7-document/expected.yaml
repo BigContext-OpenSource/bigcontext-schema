@@ -1,0 +1,4 @@
+conforms: false
+breaks: D1
+reference_checker_says:
+- Statement s.C.1 (HasProperty) uses 'access_default' in 'standard_attribute', a value from 1.8; this document follows 1.7.0.

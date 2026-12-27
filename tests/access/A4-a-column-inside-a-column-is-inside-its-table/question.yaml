@@ -1,0 +1,31 @@
+rule: A4
+about: A column whose id is under another column is closed with that column, and with their table.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.contact.phone
+  expected:
+    open: false
+    code: denied
+    party: t.lee
+    rests_on:
+    - s.1
+- party: t.dana
+  privilege: read
+  object: t.sales.customers.contact.phone
+  expected:
+    open: false
+    code: denied
+    party: t.dana
+    rests_on:
+    - s.2
+- party: t.dana
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: true
+    code: default
+    party: t.dana
+    rests_on: []

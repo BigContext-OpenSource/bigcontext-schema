@@ -1,0 +1,10 @@
+rule: A2
+about: A reader given an id that is not an organization the document declares refuses.
+organization: t.elsewhere
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    refused: true

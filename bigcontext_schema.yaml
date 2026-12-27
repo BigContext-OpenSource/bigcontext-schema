@@ -2,7 +2,7 @@
 id: https://w3id.org/bigcontext-schema
 name: bigcontext_schema
 title: BigContext Schema
-version: 1.7.0
+version: 1.8.0
 description: >-
   A small, closed set of building blocks for expressing business context taken from natural language:
   simple rules, long procedures, company structure, data and mappings. Tier 1 is the element types, tier 2 the
@@ -1072,16 +1072,16 @@ enums:
       post: {description: "A position that people hold or rotate through (Director of X, Engineer On Call).", exact_mappings: ["org:Post"], annotations: {party: true}}
       organization: {exact_mappings: ["org:Organization"], annotations: {party: true}}
       agent: {description: "A non-human actor (an AI agent, a bot, a service account).", annotations: {party: true}}
-      system: {}
-      data_container: {description: "A database, project, schema or dataset."}
-      data_product: {description: "A curated, owned set of data assets offered for named uses (Customer 360).", close_mappings: ["dcat:Dataset"]}
-      table: {}
-      view: {}
-      field: {}
+      system: {annotations: {access: [holds_data, used]}}
+      data_container: {description: "A database, project, schema or dataset.", annotations: {access: [holds_data]}}
+      data_product: {description: "A curated, owned set of data assets offered for named uses (Customer 360).", close_mappings: ["dcat:Dataset"], annotations: {access: [holds_data]}}
+      table: {annotations: {access: [data]}}
+      view: {annotations: {access: [data]}}
+      field: {annotations: {access: [data]}}
       access_group: {description: "A group, database role, IAM role or policy tag that grants access.", annotations: {party: true}}
       meeting: {description: "A meeting or other dated event."}
       document: {}
-      tool: {description: "A tool an agent or person can call (an MCP tool, an API operation). Its physical_name is its name in its server, where its parameters are defined."}
+      tool: {description: "A tool an agent or person can call (an MCP tool, an API operation). Its physical_name is its name in its server, where its parameters are defined.", annotations: {access: [used]}}
       channel: {description: "A communication channel (a Slack channel, a mailing list)."}
       job: {description: "A piece of data work that runs on a schedule or a trigger (a pipeline, a dbt job, a load). Added in 1.2.", close_mappings: ["prov:Plan"]}
       report: {description: "A report or dashboard that people read, built from data (the Weekly Collections Report). Added in 1.2."}
@@ -1092,9 +1092,9 @@ enums:
   ConceptTypeEnum:
     permissible_values:
       entity_type: {description: "A kind of thing the business deals in (customer, product)."}
-      metric: {}
-      dimension: {}
-      segment: {}
+      metric: {annotations: {access: [figure]}}
+      dimension: {annotations: {access: [computed]}}
+      segment: {annotations: {access: [computed]}}
       category_value: {description: "One value of a category (damaged as a return reason)."}
       state: {description: "A status or stage (approved refund, resolved incident)."}
       role: {exact_mappings: ["org:Role"]}
@@ -1264,6 +1264,7 @@ enums:
       auth_method: {description: "How a system is signed in to, one of the auth methods of bigcontext_connection_types.yaml its connection type allows (key_pair, password, workload_identity). Added in 1.6.", annotations: {added_in: "1.6"}}
       credential_env: {description: "The name of the environment variable that holds a system's secret, however it is set (a shell, a .env file the runtime loads, a container, a scheduler's secrets); read before its secret_store, or alone where there is none (bigcontext_connection_types.yaml, environment_variable). Never the secret. Added in 1.6.", annotations: {added_in: "1.6"}}
       secret_store: {description: "Where a system's secret is kept, one of the secret stores of bigcontext_connection_types.yaml (gcp_secret_manager, aws_secrets_manager, azure_key_vault); the secret's name there is its credential_ref. Added in 1.6.", annotations: {added_in: "1.6"}}
+      access_default: {description: "Whether reading the organization's tables, views and columns, and the systems, data sets and data products that hold them, is open or closed when no access statement grants or restricts it: open or closed, said of the organization (access.md, A8). Added in 1.8.", annotations: {added_in: "1.8"}}
   ProgressEnum:
     permissible_values: {pending: {}, in_progress: {}, nearly_done: {}, done: {}, overdue: {}, blocked: {}, dropped: {}}
   DecisionStatusEnum:

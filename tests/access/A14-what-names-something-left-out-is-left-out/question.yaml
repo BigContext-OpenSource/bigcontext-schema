@@ -1,0 +1,102 @@
+rule: A14
+about: 'With a column''s category open to one team only: for everyone else the column, what is said of it, the metric computed from it, what is said of that metric and the playbook that reads it are left out.'
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: p.mailing
+  expected:
+    open: false
+    code: inputs-closed
+    party: t.lee
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: s.3
+  expected:
+    open: false
+    code: inputs-closed
+    party: t.lee
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: s.7
+  expected:
+    open: false
+    code: inputs-closed
+    party: t.lee
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: s.9
+  expected:
+    open: true
+    code: shown
+    party: t.lee
+    rests_on: []
+- party: t.dana
+  privilege: read
+  object: p.mailing
+  expected:
+    open: true
+    code: shown
+    party: t.dana
+    rests_on: []
+- party: t.dana
+  privilege: read
+  object: s.3
+  expected:
+    open: true
+    code: shown
+    party: t.dana
+    rests_on: []
+shown:
+- party: t.lee
+  closed:
+    c.personal_data: others-only
+    t.sales.customers.email: others-only
+    c.emails_sent: inputs-closed
+    p.mailing: inputs-closed
+  statements:
+  - s.1
+  - s.2
+  - s.3
+  - s.4
+  - s.5
+  - s.6
+  - s.7
+  - s.8
+  limited:
+  - c.emails_sent
+  - c.personal_data
+  - p.mailing
+  - s.1
+  - s.2
+  - s.3
+  - s.4
+  - s.5
+  - s.6
+  - s.7
+  - s.8
+  - t.sales.customers.email
+  rules:
+    s.8:
+    - t.sales.orders
+- party: t.dana
+  closed: {}
+  statements: []
+  limited:
+  - c.emails_sent
+  - c.personal_data
+  - p.mailing
+  - s.1
+  - s.2
+  - s.3
+  - s.4
+  - s.5
+  - s.6
+  - s.7
+  - s.8
+  - t.sales.customers.email
+  rules: {}

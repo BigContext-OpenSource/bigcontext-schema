@@ -1,0 +1,23 @@
+rule: A6
+about: A grant said of the category a metric is of does not open the figure when the table it is computed from is closed; where the table is open, it does.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: c.revenue
+  expected:
+    open: false
+    code: inputs-closed
+    party: t.lee
+    rests_on:
+    - s.1
+- party: t.dana
+  privilege: read
+  object: c.revenue
+  expected:
+    open: true
+    code: granted
+    party: t.dana
+    rests_on:
+    - s.3

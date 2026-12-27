@@ -1,0 +1,21 @@
+rule: A3
+about: A party id that names something the document holds and that is no party is refused.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.sales.orders
+  privilege: read
+  object: t.sales.customers
+  expected:
+    refused: true
+- party: c.report_reader
+  privilege: read
+  object: t.sales.customers
+  expected:
+    refused: true
+- party: t.analyst
+  with: t.sales
+  privilege: read
+  object: t.sales.customers
+  expected:
+    refused: true

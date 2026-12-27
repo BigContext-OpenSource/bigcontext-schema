@@ -1,0 +1,58 @@
+rule: A6
+about: Under the closed default, use and granted said of a system open using it and reading no table inside; read said of it opens the tables.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: use
+  object: t.warehouse
+  expected:
+    open: true
+    code: granted
+    party: t.analyst
+    rests_on:
+    - s.1
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: no-grant
+    party: t.analyst
+    rests_on:
+    - s.default
+- party: t.lee
+  privilege: use
+  object: t.warehouse
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.2
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: no-grant
+    party: t.lee
+    rests_on:
+    - s.default
+- party: t.dana
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.dana
+    rests_on:
+    - s.3
+- party: t.dana
+  privilege: use
+  object: t.warehouse
+  expected:
+    open: false
+    code: no-grant
+    party: t.dana
+    rests_on: []

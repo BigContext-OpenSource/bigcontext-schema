@@ -1,0 +1,40 @@
+rule: A9
+about: A figure shared by name is open though its table is closed, and so is a metric computed from it alone; the table stays closed, and a restriction on the metric still wins.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: c.revenue
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.4
+- party: t.lee
+  privilege: read
+  object: c.average_order
+  expected:
+    open: true
+    code: shown
+    party: t.lee
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: denied
+    party: t.lee
+    rests_on:
+    - s.3
+- party: t.analyst
+  privilege: read
+  object: c.revenue
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.7

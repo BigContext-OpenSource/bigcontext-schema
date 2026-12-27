@@ -1,0 +1,42 @@
+rule: A13
+about: A denial that ends on 30 September closes on that day and not on the next; one that starts in November closes from 1 November.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  day: '2026-09-30'
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.1
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: t.sales.customers
+  day: '2026-10-31'
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: t.sales.customers
+  day: '2026-11-01'
+  expected:
+    open: false
+    code: denied
+    party: t.lee
+    rests_on:
+    - s.2

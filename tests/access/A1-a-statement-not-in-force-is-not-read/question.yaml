@@ -1,0 +1,29 @@
+rule: A1
+about: A denial that is proposed, one that ended the day before, a mask that is likely and a default said to hold no longer close nothing.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []

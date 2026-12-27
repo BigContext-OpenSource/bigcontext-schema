@@ -1,0 +1,47 @@
+rule: A14
+about: A definition that supersedes one over a closed table stays, as naming it in `supersedes` says nothing it holds; the metric stays open.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: s.1
+  expected:
+    open: false
+    code: inputs-closed
+    party: t.lee
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: s.2
+  expected:
+    open: true
+    code: shown
+    party: t.lee
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: c.revenue
+  expected:
+    open: true
+    code: shown
+    party: t.lee
+    rests_on: []
+shown:
+- party: t.lee
+  closed:
+    t.sales.customers: denied
+    t.sales.customers.email: denied
+    t.sales.customers.city: denied
+  statements:
+  - s.1
+  - s.3
+  - s.base.4
+  limited:
+  - s.1
+  - s.3
+  - s.base.4
+  - t.sales.customers
+  - t.sales.customers.city
+  - t.sales.customers.email
+  rules: {}

@@ -1,0 +1,41 @@
+rule: A3
+about: A grant to a team reaches the person who heads it, and a post that heads it with whoever holds the post; the head of a partner organization is outside this one.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.5
+- party: t.kim
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.kim
+    rests_on:
+    - s.5
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: others-only
+    party: t.analyst
+    rests_on:
+    - s.5
+- party: t.pat
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: false
+    code: others-only
+    party: t.pat
+    rests_on:
+    - s.6

@@ -1,0 +1,30 @@
+rule: A9
+about: 'A definition gives its table in a field and its column in the text of its expression: with the column closed the figure is closed, whatever the case of the name; another column of the table closes nothing.'
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: c.revenue
+  expected:
+    open: false
+    code: inputs-closed
+    party: t.lee
+    rests_on:
+    - s.1
+- party: t.lee
+  privilege: read
+  object: c.order_count
+  expected:
+    open: true
+    code: shown
+    party: t.lee
+    rests_on: []
+- party: t.dana
+  privilege: read
+  object: c.revenue
+  expected:
+    open: true
+    code: shown
+    party: t.dana
+    rests_on: []

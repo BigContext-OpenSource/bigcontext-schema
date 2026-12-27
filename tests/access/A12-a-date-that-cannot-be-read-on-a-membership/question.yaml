@@ -1,0 +1,11 @@
+rule: A12
+about: 'A membership with a valid_to that is no date refuses the document: any statement the reader reads is held to this.'
+document_conforms: false
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.dana
+  privilege: read
+  object: t.sales.customers
+  expected:
+    refused: true

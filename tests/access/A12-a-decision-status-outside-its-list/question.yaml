@@ -1,0 +1,11 @@
+rule: A12
+about: A category statement whose decision_status is not one of the schema's refuses the document.
+document_conforms: false
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.customers
+  expected:
+    refused: true

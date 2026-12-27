@@ -1,4 +1,41 @@
 {
+ "access": {
+  "ConceptTypeEnum": {
+   "dimension": [
+    "computed"
+   ],
+   "metric": [
+    "figure"
+   ],
+   "segment": [
+    "computed"
+   ]
+  },
+  "ThingTypeEnum": {
+   "data_container": [
+    "holds_data"
+   ],
+   "data_product": [
+    "holds_data"
+   ],
+   "field": [
+    "data"
+   ],
+   "system": [
+    "holds_data",
+    "used"
+   ],
+   "table": [
+    "data"
+   ],
+   "tool": [
+    "used"
+   ],
+   "view": [
+    "data"
+   ]
+  }
+ },
  "added_in": {
   "classes": {
    "BelongsTo": "1.2"
@@ -22,6 +59,7 @@
    "ConceptTypeEnum.event": "1.3",
    "DataRoleEnum.current_date": "1.7",
    "ImportanceEnum.minor": "1.3",
+   "StandardAttributeEnum.access_default": "1.8",
    "StandardAttributeEnum.auth_method": "1.6",
    "StandardAttributeEnum.connection_type": "1.6",
    "StandardAttributeEnum.credential_env": "1.6",
@@ -4788,7 +4826,7 @@
   "works_with": "The party another coordinates or works closely with.",
   "written_by": "The job that writes a table, view or data container."
  },
- "schema_version": "1.7.0",
+ "schema_version": "1.8.0",
  "several_values": [
   "system_role"
  ],

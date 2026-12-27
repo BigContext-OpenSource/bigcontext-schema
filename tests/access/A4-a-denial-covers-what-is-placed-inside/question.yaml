@@ -1,0 +1,40 @@
+rule: A4
+about: A denial of a system covers the data set, the tables and the columns placed inside it; a column is inside the table its id is under.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.1
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.1
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.1
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []

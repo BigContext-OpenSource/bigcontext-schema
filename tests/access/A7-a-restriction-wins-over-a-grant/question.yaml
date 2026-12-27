@@ -1,0 +1,23 @@
+rule: A7
+about: A denial of the data set said of the organization wins over a grant on the table said of the party.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.2
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: denied
+    party: t.lee
+    rests_on:
+    - s.2

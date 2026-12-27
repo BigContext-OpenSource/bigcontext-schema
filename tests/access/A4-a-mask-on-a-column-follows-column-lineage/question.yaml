@@ -1,0 +1,39 @@
+rule: A4
+about: A mask said of a column covers each column derived from it, through any number of steps, and no table.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.reports.mailing.email
+  expected:
+    open: false
+    code: masked
+    party: t.analyst
+    rests_on:
+    - s.5
+- party: t.analyst
+  privilege: read
+  object: t.reports.export.contact
+  expected:
+    open: false
+    code: masked
+    party: t.analyst
+    rests_on:
+    - s.5
+- party: t.analyst
+  privilege: read
+  object: t.reports.mailing
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: t.reports.mailing.email
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []

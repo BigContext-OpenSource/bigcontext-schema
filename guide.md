@@ -137,6 +137,7 @@ Meaning
   `null_handling` of a metric or a dimension, how empty values are treated when it is computed.
   From 1.6: how a system is reached, its `system_role`, `connection_type`, `auth_method`, `secret_store` and `credential_env`,
   and each setting its connection type takes in the field `setting` (see "A system's connection").
+  From 1.8: the organization's `access_default`, `open` or `closed` (see "Access statements").
   A calendar concept's settings are `year_start` (in the text's words: "the Sunday nearest 1 February"),
   `week_start` (the day, in English: Monday), `week_pattern` (4-4-5, 4-5-4 or 5-4-4) and `day_start` (when a business day starts, HH:MM:
   "a sales day runs from 04:00", with its zone a time_zone property; in YAML write the time in quotes, `value: "10:00"`, since
@@ -958,6 +959,35 @@ setting's meaning.
 | `snowflake_secret` (A Snowflake secret; its value is read only by code running inside Snowflake) | `<database>.<schema>.<secret>` | none | inside that platform only |
 | `mounted_file` (A file the runtime's container or host has mounted (a Docker or Kubernetes secret file)) | `<absolute path>[#<field>]` | none | the runtime's host |
 <!-- end of connections -->
+
+## Access statements
+
+From 1.8. `access.md` says how `HasAccess` statements are read together: whom one reaches, what it covers, what wins
+and what holds when no statement grants or restricts. Write them so that this reading gives what the text means:
+
+- The subject is a party (a person, a team, a unit, a post, the organization, an agent, an access group) or a role
+  concept. Said of anything else, a grant reaches no one and a restriction reaches everyone.
+- What holds for everyone is said of the organization: a `masked` said of the organization reaches every party.
+- `access: masked` on a column: a reader that does not mask closes the column, and no reader masks in 1.8.
+- A person who may not see a table or a column may not see a figure computed from it (`access.md`, A9). Access to a
+  metric's figure without its data is `access: read` with the metric itself as `object`.
+- A tag limits access to many items at once. The tag is a concept (`category_value`), and each table, column, metric,
+  document or playbook that has it gives an `IsA` to it. The access statements have the tag as their `object`:
+
+  | The text says | The statements |
+  |---|---|
+  | only these see it ("only Finance and Maria see payroll data") | for each of them, `access: read` with `exclusive: true` |
+  | everyone except these ("Operations does not see personal data") | for each of those left out, `access: none` |
+
+  `access: read` without `exclusive` limits nobody: what no statement limits is visible to everyone. Give these statements
+  no condition, no scope and no rows: none is applied in 1.8, and a grant that has one hides the tag instead. A tag on a table or a
+  data set covers what is inside it. A tag on a metric covers its figure and every figure computed from it, and its
+  tables stay as they are: tag them too when they must be closed.
+- The default is one `HasProperty` about the organization: `standard_attribute: access_default` with the value `open`
+  or `closed`. With none, reading a table or a column is open where no statement limits it. Using a tool or a system
+  needs a grant under either default.
+- `bigcontext-schema access <repository>` prints, for each tag, its items, who sees them and who does not, and for each
+  person and team what they do not see.
 
 ## Before you finish
 

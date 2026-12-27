@@ -1,0 +1,58 @@
+rule: A8
+about: With access_default closed said of the organization, reading a table, a data set or a system needs a grant; reading a category stays open.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: no-grant
+    party: t.lee
+    rests_on:
+    - s.default
+- party: t.dana
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: granted
+    party: t.dana
+    rests_on:
+    - s.1
+- party: t.lee
+  privilege: read
+  object: t.sales
+  expected:
+    open: false
+    code: no-grant
+    party: t.lee
+    rests_on:
+    - s.default
+- party: t.dana
+  privilege: read
+  object: t.sales
+  expected:
+    open: true
+    code: granted
+    party: t.dana
+    rests_on:
+    - s.1
+- party: t.dana
+  privilege: read
+  object: t.warehouse
+  expected:
+    open: false
+    code: no-grant
+    party: t.dana
+    rests_on:
+    - s.default
+- party: t.lee
+  privilege: read
+  object: c.personal_data
+  expected:
+    open: true
+    code: shown
+    party: t.lee
+    rests_on: []

@@ -1,0 +1,56 @@
+rule: A14
+about: What a denial closes to an agent is left out for the agent, and for the agent acting with a person; it is not limited, as no person is kept from it.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.1
+- party: t.dana
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: true
+    code: default
+    party: t.dana
+    rests_on: []
+shown:
+- party: t.analyst
+  closed:
+    t.sales.customers: denied
+    t.sales.customers.email: denied
+    t.sales.customers.city: denied
+  statements:
+  - s.1
+  - s.base.4
+  limited:
+  - s.2
+  - s.base.3
+  - t.sales.orders
+  - t.sales.orders.amount
+  rules: {}
+- party: t.analyst
+  with: t.dana
+  closed:
+    t.sales.customers: denied
+    t.sales.customers.email: denied
+    t.sales.customers.city: denied
+    t.sales.orders: denied
+    t.sales.orders.amount: denied
+  statements:
+  - s.1
+  - s.2
+  - s.base.3
+  - s.base.4
+  limited:
+  - s.2
+  - s.base.3
+  - t.sales.orders
+  - t.sales.orders.amount
+  rules: {}

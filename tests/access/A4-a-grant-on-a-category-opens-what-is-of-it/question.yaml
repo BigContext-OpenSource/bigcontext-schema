@@ -1,0 +1,32 @@
+rule: A4
+about: A grant said of a category opens the column that is of it, and no other column of its table.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.2
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.city
+  expected:
+    open: false
+    code: no-grant
+    party: t.lee
+    rests_on:
+    - s.default
+- party: t.lee
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: false
+    code: no-grant
+    party: t.lee
+    rests_on:
+    - s.default

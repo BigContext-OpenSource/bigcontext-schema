@@ -1,0 +1,40 @@
+rule: A6
+about: An exclusive granted said of a category closes the column that is of it for a party it does not reach; a granted with a condition closes it as narrowed.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: others-only
+    party: t.lee
+    rests_on:
+    - s.3
+- party: t.dana
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: true
+    code: granted
+    party: t.dana
+    rests_on:
+    - s.3
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers.city
+  expected:
+    open: false
+    code: narrowed
+    party: t.analyst
+    rests_on:
+    - s.4
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.city
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []

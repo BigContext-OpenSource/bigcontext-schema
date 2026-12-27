@@ -1,0 +1,47 @@
+rule: A3
+about: Under the open default, a party the document does not hold reads what no restriction closes; every restriction reaches it and no grant does.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.visitor
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.visitor
+    rests_on: []
+- party: t.visitor
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: masked
+    party: t.visitor
+    rests_on:
+    - s.1
+- party: t.visitor
+  privilege: use
+  object: t.sql_runner
+  expected:
+    open: false
+    code: no-grant
+    party: t.visitor
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []
+- party: t.lee
+  privilege: use
+  object: t.sql_runner
+  expected:
+    open: true
+    code: granted
+    party: t.lee
+    rests_on:
+    - s.2

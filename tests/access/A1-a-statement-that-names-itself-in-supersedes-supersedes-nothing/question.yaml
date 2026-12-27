@@ -1,0 +1,22 @@
+rule: A1
+about: A denial that names itself in supersedes still closes; beside itself it replaces the other statement it names.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.1
+- party: t.lee
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []

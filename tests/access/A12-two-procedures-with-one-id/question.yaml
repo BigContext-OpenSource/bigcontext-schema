@@ -1,0 +1,11 @@
+rule: A12
+about: 'Two procedures with one id refuse the document: a verdict is given for an id.'
+document_conforms: false
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.sales.customers
+  expected:
+    refused: true

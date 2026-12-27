@@ -1,0 +1,57 @@
+rule: A4
+about: A table a data set Contains, and a table a data product Groups, are inside them.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: t.reports.daily
+  expected:
+    open: false
+    code: denied
+    party: t.lee
+    rests_on:
+    - s.3
+- party: t.lee
+  privilege: read
+  object: t.reports.mailing
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.4
+- party: t.analyst
+  privilege: read
+  object: t.sales.customers.email
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.4
+- party: t.analyst
+  privilege: read
+  object: t.reports.mailing
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.4
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []

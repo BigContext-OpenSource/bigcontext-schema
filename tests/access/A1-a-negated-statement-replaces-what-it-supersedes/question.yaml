@@ -1,0 +1,22 @@
+rule: A1
+about: A negated denial that supersedes a denial replaces it and closes nothing; a negated grant that supersedes a denial replaces it and closes as a denial.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.dana
+  privilege: read
+  object: t.sales.customers
+  expected:
+    open: false
+    code: denied
+    party: t.dana
+    rests_on:
+    - s.4

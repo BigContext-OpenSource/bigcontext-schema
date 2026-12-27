@@ -1,0 +1,32 @@
+rule: A4
+about: A denial of a data product closes the data set it groups, and one of a system the system inside it; a grant of either opens neither.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: denied
+    party: t.analyst
+    rests_on:
+    - s.4
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: denied
+    party: t.lee
+    rests_on:
+    - s.7
+- party: t.dana
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: false
+    code: no-grant
+    party: t.dana
+    rests_on:
+    - s.default

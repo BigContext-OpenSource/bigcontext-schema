@@ -1,0 +1,56 @@
+rule: A4
+about: A denial said of a metric, or of a category it is of, closes the metric and leaves the table that implements it and its columns as they are.
+organization: t.acme
+day: '2026-10-01'
+questions:
+- party: t.lee
+  privilege: read
+  object: c.revenue
+  expected:
+    open: false
+    code: denied
+    party: t.lee
+    rests_on:
+    - s.3
+- party: t.lee
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []
+- party: t.lee
+  privilege: read
+  object: t.sales.orders.amount
+  expected:
+    open: true
+    code: default
+    party: t.lee
+    rests_on: []
+- party: t.analyst
+  privilege: read
+  object: c.revenue
+  expected:
+    open: false
+    code: others-only
+    party: t.analyst
+    rests_on:
+    - s.4
+- party: t.analyst
+  privilege: read
+  object: t.sales.orders
+  expected:
+    open: true
+    code: default
+    party: t.analyst
+    rests_on: []
+- party: t.dana
+  privilege: read
+  object: c.revenue
+  expected:
+    open: true
+    code: granted
+    party: t.dana
+    rests_on:
+    - s.4

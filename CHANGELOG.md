@@ -3,7 +3,7 @@
 What changed in each version of BigContext Schema. Versions follow the rules in the README: patch, minor and major,
 with drafts (`0.9.x-draft`) before 1.0.
 
-## 1.8.0 (2026-12-23)
+## 1.8.0 (2026-12-27)
 
 A minor version: it adds one standard attribute, one annotation on the schema's element types and a reading of access
 statements, which is provisional. Every 1.7.0 document is valid and keeps its meaning and its graph facts. `HasAccess`,

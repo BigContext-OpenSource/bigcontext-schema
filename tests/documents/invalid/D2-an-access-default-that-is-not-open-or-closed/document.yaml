@@ -16,4 +16,4 @@ statements:
     value: restricted
   evidence:
   - quote: At Acme, reading data is closed unless a grant opens it.
-schema_version: 1.8.0
+schema_version: 1.8.1

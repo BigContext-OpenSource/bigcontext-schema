@@ -15,7 +15,7 @@ The schema is `bigcontext_schema.yaml` (LinkML), beside this guide. This guide e
 One YAML file, a `ContextDocument`:
 
 ```yaml
-schema_version: "1.1.0"   # the version of BigContext Schema this document follows
+schema_version: "1.8.1"   # the version of BigContext Schema this document follows
 source: {id: <corpus id>, title: <title>, as_of: <the date the source is true as of, if it says>}
 revisions: [...]     # the source's own change history: {version, date, revised_by, summary, evidence}
 external: [...]      # ids you refer to that another section of the same source declares (see Ids)

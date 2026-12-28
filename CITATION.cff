@@ -7,7 +7,7 @@ abstract: >-
 type: software
 authors:
   - name: "Big Context & Company"
-version: "1.8.0"
+version: "1.8.1"
 date-released: "2026-12-27"
 license: Apache-2.0
 repository-code: "https://github.com/BigContext-OpenSource/bigcontext-schema"

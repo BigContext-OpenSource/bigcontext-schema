@@ -1,4 +1,4 @@
-schema_version: "1.2.0"
+schema_version: "1.8.1"
 source: {id: data-operations-playbook, title: "Data Operations Playbook", as_of: "2026-11-01"}
 
 revisions:

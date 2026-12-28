@@ -4826,7 +4826,7 @@
   "works_with": "The party another coordinates or works closely with.",
   "written_by": "The job that writes a table, view or data container."
  },
- "schema_version": "1.8.0",
+ "schema_version": "1.8.1",
  "several_values": [
   "system_role"
  ],

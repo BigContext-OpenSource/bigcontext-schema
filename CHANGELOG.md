@@ -3,6 +3,14 @@
 What changed in each version of BigContext Schema. Versions follow the rules in the README: patch, minor and major,
 with drafts (`0.9.x-draft`) before 1.0.
 
+## 1.8.1 (2026-12-27)
+
+Wording only: the guide's sample document and the documents in `examples/` name version 1.8.1 in `schema_version`. They
+named 1.0.0, 1.1.0, 1.2.0 and 1.3.0, the versions they were written with. The access cases, the
+repository cases and `added-in-1-8` name it too. The data operations example, no longer a 1.2 document, gives the two facts
+1.5 added for a table's rows (`row_of`, `held_in`). Every 1.8.0 document stays valid, and no field, value or statement
+type changed.
+
 ## 1.8.0 (2026-12-27)
 
 A minor version: it adds one standard attribute, one annotation on the schema's element types and a reading of access

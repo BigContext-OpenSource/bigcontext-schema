@@ -3,7 +3,7 @@ external:
 - t.shop.orders
 - t.shop.orders.order_date
 - t.shop.orders.status
-schema_version: 1.3.0
+schema_version: 1.8.1
 source:
   id: acme-store
 statements:
